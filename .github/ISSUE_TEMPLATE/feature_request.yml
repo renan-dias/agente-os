@@ -1,0 +1,43 @@
+name: Sugestão de melhoria
+description: Proponha um recurso novo ou uma melhoria no AGENTE/OS.
+title: "[sugestão] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Conte a ideia e, principalmente, o problema que ela resolve.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema ou necessidade motiva a sugestão?
+      placeholder: "Ex.: ao testar em hardware real, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que você propõe?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas que você considerou
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Agentes de IA e Núcleo
+        - Desempenho e gangorra
+        - Interface e widgets
+        - Instalação e boot
+        - Documentação e site
+        - Educação e uso em sala
+        - Outro
+  - type: checkboxes
+    id: contribuir
+    attributes:
+      label: Participação
+      options:
+        - label: Tenho interesse em ajudar a implementar esta sugestão.
