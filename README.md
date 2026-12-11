@@ -13,6 +13,7 @@ modelos locais e privados, widgets criados por IA e uma "gangorra" baseada em cg
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-2ea44f)](LICENSE)
 [![Site](https://img.shields.io/badge/site-agenteos--linux.vercel.app-000000)](https://agenteos-linux.vercel.app)
 [![Status](https://img.shields.io/badge/status-prot%C3%B3tipo%20testado%20em%20VM-orange)](#status-e-roadmap)
+[![Release](https://img.shields.io/github/v/release/renan-dias/agente-os?include_prereleases&label=release&color=e8302a)](https://github.com/renan-dias/agente-os/releases)
 
 **[Site do projeto](https://agenteos-linux.vercel.app)** · [Como construir](docs/CONSTRUIR.md) · [Como contribuir](CONTRIBUTING.md) · [Licenças de terceiros](lb/config/includes.chroot_after_packages/usr/share/doc/agenteos/CREDITOS.md)
 

@@ -1,0 +1,83 @@
+name: Relato de bug
+description: Algo travou, quebrou ou se comportou de forma inesperada no AGENTE/OS.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por testar o AGENTE/OS. Quanto mais detalhes, mais fácil reproduzir e corrigir.
+        **Não envie senhas, chaves de API, tokens ou dados pessoais** em logs ou capturas.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do AGENTE/OS
+      placeholder: "Ex.: v0.3 (pré-release)"
+    validations:
+      required: true
+  - type: dropdown
+    id: ambiente
+    attributes:
+      label: Onde você rodou
+      options:
+        - Máquina virtual QEMU/KVM
+        - VirtualBox
+        - VMware
+        - Hardware real (modo live pelo pendrive)
+        - Hardware real (instalado no disco)
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: recursos
+    attributes:
+      label: Recursos da máquina
+      placeholder: "Ex.: 4 vCPUs, 6 GB de RAM, disco de 40 GB, BIOS ou UEFI"
+  - type: dropdown
+    id: perfil
+    attributes:
+      label: Perfil ou área afetada
+      options:
+        - Boot / primeiro boot agêntico
+        - Instalação
+        - Área de trabalho e widgets
+        - Núcleo e agentes de IA
+        - Gangorra de desempenho
+        - Escritório (pixel art)
+        - Rede, Wi-Fi, som ou GPU
+        - Outro
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Iniciei a ISO em...
+        2. Abri...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse
+  - type: textarea
+    id: obtido
+    attributes:
+      label: O que aconteceu de fato
+    validations:
+      required: true
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Capturas, logs ou saída de comandos
+      description: Arraste imagens para cá ou cole o texto do log entre as marcações de código.
+      render: shell
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Procurei nas issues existentes e não encontrei um relato igual.
+          required: false
+        - label: Removi senhas, chaves e dados pessoais das informações enviadas.
+          required: true
