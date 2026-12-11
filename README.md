@@ -121,6 +121,19 @@ acontece no espaço de usuário, dentro da fatia reservada. Se a IA falhar, o si
 | [`site/`](site/) | Site de apresentação ([agenteos-linux.vercel.app](https://agenteos-linux.vercel.app)) |
 | [`docs/`](docs/) | Planejamento, documentação das versões, registros de progresso e capturas |
 
+## Download
+
+A ISO da v0.3 (pré-release, versão de teste) está na página da release **[AGENTE/OS v0.3](https://github.com/renan-dias/agente-os/releases/tag/v0.3)**.
+Como o GitHub limita cada arquivo de release a 2 GB, ela vem em **2 partes** (`agenteos-v0.3-amd64.iso.part1` e `.part2`), com `SHA256SUMS.txt` e `COMO-JUNTAR.txt`.
+
+```sh
+cat agenteos-v0.3-amd64.iso.part1 agenteos-v0.3-amd64.iso.part2 > agenteos-v0.3-amd64.iso
+sha256sum agenteos-v0.3-amd64.iso   # 6e3bb4199567ec801138dc62c24d2589dcdacda184cf06a0b3c5a712ab3f993f
+```
+
+No Windows (Prompt de Comando): `copy /b agenteos-v0.3-amd64.iso.part1+agenteos-v0.3-amd64.iso.part2 agenteos-v0.3-amd64.iso`.
+Recomendado para a VM: 8 GB de RAM, 4 CPUs, 40 GB de disco e internet no primeiro boot.
+
 ## Como construir a ISO
 
 Resumo (detalhes em [docs/CONSTRUIR.md](docs/CONSTRUIR.md)):

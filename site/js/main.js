@@ -4,8 +4,8 @@
 const AGENTEOS_CONFIG = {
   REPO_URL: "https://github.com/renan-dias/agente-os", 
   X_HANDLE: "progidyoo",
-  // Quando o link de download existir, cole aqui (ex.: pasta pública do Drive). Vazio = "Download em breve".
-  DOWNLOAD_URL: "",
+  // Página da release v0.3 no GitHub (ISO em 2 partes). Vazio = "Download em breve".
+  DOWNLOAD_URL: "https://github.com/renan-dias/agente-os/releases/tag/v0.3",
   // DOAÇÃO: preencha UM ou os DOIS campos abaixo. Vazios = o bloco mostra "Em breve".
   DOACAO: {
     PIX_CHAVE: "",   // ex.: e-mail, telefone, CPF/CNPJ ou chave aleatória do Pix
@@ -27,8 +27,8 @@ const AGENTEOS_CONFIG = {
 
   if (C.DOWNLOAD_URL) {
     const b = $("#dl-btn"); b.href = C.DOWNLOAD_URL; b.target = "_blank"; b.rel = "noopener"; b.classList.remove("is-disabled"); b.removeAttribute("aria-disabled");
-    $("#dl-label").textContent = "Baixar a ISO (27 partes)";
-    const bd = $(".dl__main .badge"); bd.className = "badge badge--ok"; bd.textContent = "Disponível";
+    $("#dl-label").textContent = "Baixar a ISO no GitHub (2 partes)";
+    const bd = $(".dl__main .badge"); bd.className = "badge badge--ok"; bd.textContent = "Disponível · pré-release v0.3";
   } else { $("#dl-btn").addEventListener("click", e => e.preventDefault()); }
 
   (() => {

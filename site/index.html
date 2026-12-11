@@ -65,7 +65,7 @@
       <h1 class="display">Um Linux<br>que trabalha<br><em>com você.</em></h1>
       <p class="lead">AGENTE/OS é uma distribuição Linux feita para <strong>agentes de IA</strong>: um time de agentes dentro do sistema, modelos locais e privados, widgets criados por IA e uma gangorra, baseada em cgroups do kernel, que impede a IA de travar o seu computador.</p>
       <div class="cta">
-        <a class="btn btn--primary" href="#download"><span class="btn__dot"></span> Download em breve</a>
+        <a class="btn btn--primary" href="#download"><span class="btn__dot"></span> Baixar a v0.3</a>
         <a class="btn btn--line" href="#como-funciona">Ver como funciona</a>
         <a class="btn btn--ghost" data-repo href="https://github.com/renan-dias/agente-os" target="_blank" rel="noopener">Seguir no GitHub →</a>
       </div>
@@ -302,7 +302,7 @@
       <div><small>VERSÃO</small><strong>0.3</strong></div>
       <div><small>AMBIENTE DE TESTE</small><strong>VM (QEMU)</strong></div>
       <div><small>HARDWARE REAL</small><strong class="warn">Ainda não testado</strong></div>
-      <div><small>ISO</small><strong>2,6 GB · 27 partes</strong></div>
+      <div><small>ISO</small><strong>2,6 GB · 2 partes</strong></div>
     </div>
 
     <div class="roadmap reveal">
@@ -346,20 +346,20 @@
     <h2 class="h2">Experimente em uma <em>máquina virtual</em>.</h2>
     <div class="dl reveal">
       <div class="dl__main">
-        <span class="badge badge--wait">Link em breve</span>
+        <span class="badge badge--wait">Pré-release</span>
         <h3>AGENTE/OS 0.3 · amd64</h3>
-        <p>A ISO tem 2,6 GB e é distribuída em <strong>27 partes de 95 MB</strong> pelo Google Drive. O link público de download será publicado aqui quando estiver pronto.</p>
+        <p>A ISO tem 2,6 GB e é distribuída em <strong>2 partes</strong> na página da release <strong>v0.3</strong> do GitHub, junto com as instruções para juntar e o SHA-256. É uma versão de teste (pré-release): experimente em uma máquina virtual.</p>
         <div class="dl__btns">
-          <a class="btn btn--primary is-disabled" id="dl-btn" href="#download" aria-disabled="true"><span class="btn__dot"></span><span id="dl-label">Download em breve</span></a>
+          <a class="btn btn--primary is-disabled" id="dl-btn" href="#download" aria-disabled="true"><span class="btn__dot"></span><span id="dl-label">Baixar no GitHub</span></a>
           <a class="btn btn--line" data-repo href="https://github.com/renan-dias/agente-os" target="_blank" rel="noopener">Acompanhar no GitHub →</a>
         </div>
         <div class="hash"><small>SHA-256 da ISO final (para conferir depois de juntar as partes)</small><code id="sha">6e3bb4199567ec801138dc62c24d2589dcdacda184cf06a0b3c5a712ab3f993f</code><button class="copy" data-copy-from="sha">Copiar</button></div>
       </div>
       <div class="dl__side">
-        <h4>Como vai ser</h4>
+        <h4>Como baixar e juntar</h4>
         <ol>
-          <li>Baixe todas as partes (<code>part00</code> a <code>part26</code>) na mesma pasta.</li>
-          <li>Junte: <code>cat agenteos-v0.3-amd64.iso.part* &gt; agenteos-v0.3-amd64.iso</code> (no Windows, use <code>copy /b</code>).</li>
+          <li>Abra a release v0.3 no GitHub e baixe as duas partes (<code>part1</code> e <code>part2</code>), além do <code>COMO-JUNTAR.txt</code>, na mesma pasta.</li>
+          <li>Junte, na ordem: <code>cat agenteos-v0.3-amd64.iso.part1 agenteos-v0.3-amd64.iso.part2 &gt; agenteos-v0.3-amd64.iso</code> (no Windows, use <code>copy /b</code>).</li>
           <li>Confira com <code>sha256sum</code>.</li>
           <li>Grave em um pendrive (Etcher ou Ventoy) ou abra em uma VM.</li>
         </ol>
