@@ -1,0 +1,14 @@
+[Unit]
+Description=AGENTE/OS — agente do time: %i
+ConditionKernelCommandLine=!boot=live
+After=agenteosd.service
+
+[Service]
+Slice=agenteos-ia.slice
+Nice=10
+ExecStart=/usr/bin/python3 /usr/lib/agenteos/agente-worker.py %i
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=AgenteOS
+Comment=Monocromático (preto e branco), vermelho só como acento
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=AgenteOS
+MetacityTheme=AgenteOS
+IconTheme=AgenteOS-Dots
+CursorTheme=DMZ-Black
+ButtonLayout=:minimize,maximize,close

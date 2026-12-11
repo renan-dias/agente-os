@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Navegador agêntico · AGENTE/OS</title><link rel="stylesheet" href="/app.css">
+<style>body{display:flex;align-items:center;justify-content:center;min-height:100vh;border:6px solid #E8302A;margin:0}</style></head>
+<body><div style="max-width:760px;padding:30px"><div class="rot">AGENTE/OS · WEB AGÊNTICA · CDP 127.0.0.1:9222</div>
+<h1 style="font-size:58px;margin:14px 0">Esta janela é<br>do agente.</h1>
+<p>O Núcleo controla este navegador pelo Chrome DevTools Protocol: abre páginas, lê, clica e preenche formulários enquanto você assiste. Ele tem um perfil separado — suas senhas e abas do Chromium normal não entram aqui.</p>
+<p class="dim">Peça pela barra (chacoalhe o mouse, modo AGENTE) ou no app Navegadores. Para assumir, é só usar a janela.</p>
+<div class="linha" style="margin-top:20px"><span class="ponto red pulsa"></span><span class="mono" id="st">aguardando o agente…</span></div></div>
+<script>fetch('/api/agentes').then(r=>r.json()).then(d=>{const a=d.agentes.find(x=>x.id==='nucleo');document.getElementById('st').textContent='Núcleo: '+(a.servico||'?')})</script></body></html>

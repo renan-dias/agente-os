@@ -1,0 +1,6 @@
+1-orbe	Órbita
+2-faisca	Faísca
+3-rosto	Rosto
+4-onda	Onda de voz
+5-no	Nós
+6-olho	Olho

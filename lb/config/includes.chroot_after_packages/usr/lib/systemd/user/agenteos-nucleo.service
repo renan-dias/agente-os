@@ -1,0 +1,18 @@
+[Unit]
+Description=AGENTE/OS — Núcleo (agente nativo, fork do OpenClaw)
+ConditionKernelCommandLine=!boot=live
+After=agenteosd.service agenteos-llm.service
+Wants=agenteosd.service
+
+[Service]
+Slice=agenteos-ia.slice
+Nice=5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+ExecStart=/usr/lib/agenteos/nucleo-servico.sh
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

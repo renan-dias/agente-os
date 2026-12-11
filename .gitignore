@@ -1,0 +1,43 @@
+# live-build: árvores geradas e imagens
+lb/chroot/
+lb/cache/
+lb/binary/
+lb/local/
+lb/.build/
+lb/*.iso
+lb/*.img
+lb/*.contents
+lb/*.files
+lb/*.packages
+lb/*.packages.*
+lb/*.buildlog
+lb/binary.modified_timestamps
+*.iso
+*.iso.part*
+*.qcow2
+*.img
+
+# componentes de terceiros baixados/compilados (ver docs/CONSTRUIR.md)
+vendor/node/
+vendor/nucleo/
+vendor/llama.cpp/
+vendor/whisper.cpp/
+vendor/opt-agenteos/
+vendor/obj-*/
+vendor/py/
+vendor/modelos/
+vendor/escritorio/
+vendor/pixel-agents/src/
+vendor/*.tar.*
+
+# geral
+logs/
+*.log
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.env
+.env.*
+.vercel/
+.DS_Store

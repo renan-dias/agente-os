@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Agenda do Agente
+Comment=Agenda e lembretes falados
+Exec=agenteos-central #/agenda
+Icon=agenteos-agenda
+Terminal=false
+Categories=Office;Calendar;
+StartupWMClass=AgenteOS-Central

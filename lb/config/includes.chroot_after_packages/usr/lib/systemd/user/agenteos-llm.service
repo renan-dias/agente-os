@@ -1,0 +1,15 @@
+[Unit]
+Description=AGENTE/OS — LLM local (llama.cpp, API OpenAI em 127.0.0.1:8088)
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+Slice=agenteos-ia.slice
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+ExecStart=/usr/lib/agenteos/llm-servico.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

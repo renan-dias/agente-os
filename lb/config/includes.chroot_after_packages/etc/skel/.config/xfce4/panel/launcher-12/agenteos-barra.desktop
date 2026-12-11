@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Chamar o agente
+Comment=Abre a barra do agente (ou chacoalhe o mouse)
+Exec=agenteos-barra
+Icon=agenteos-barra
+Terminal=false
+Categories=Utility;
+StartupWMClass=chacoalhar.py

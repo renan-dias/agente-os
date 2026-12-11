@@ -1,0 +1,13 @@
+#!/bin/sh
+# Chamado pelo cron: agenteos-executar tarefa|rotina ID
+TIPO="$1"; ID="$2"
+if curl -s -o /dev/null http://127.0.0.1:7700/api/estado; then
+  case "$TIPO" in tarefa) P=/api/tarefas/executar;; rotina) P=/api/rotinas/executar;; *) exit 2;; esac
+  exec curl -s -H 'X-AgenteOS: 1' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\"}" "http://127.0.0.1:7700$P"
+fi
+export DISPLAY="${DISPLAY:-:0}"
+python3 - "$TIPO" "$ID" <<'PY'
+import sys; sys.path.insert(0, "/usr/lib/agenteos")
+import agenteosd
+print(agenteosd.executar_tarefa(sys.argv[2]) if sys.argv[1] == "tarefa" else agenteosd.executar_rotina(sys.argv[2]))
+PY

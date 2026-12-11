@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Modelos
+Comment=Baixe, troque e configure modelos de IA (local e nuvem)
+Exec=agenteos-central #/modelos
+Icon=agenteos-modelos
+Terminal=false
+Categories=Development;Science;
+StartupWMClass=AgenteOS-Central

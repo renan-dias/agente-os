@@ -1,0 +1,49 @@
+# AGENTE/OS 0.2 — pacotes do sistema (com --apt-recommends false).
+# live (só no pendrive; o Calamares remove depois de instalar)
+live-boot live-config live-config-systemd user-setup live-tools
+initramfs-tools
+# kernel + firmware
+linux-image-amd64
+firmware-linux-free firmware-misc-nonfree firmware-iwlwifi firmware-realtek firmware-atheros
+firmware-intel-sound firmware-sof-signed firmware-amd-graphics intel-microcode amd64-microcode
+# boot
+plymouth plymouth-label
+# base gráfica
+xorg x11-xserver-utils x11-utils lightdm lightdm-gtk-greeter dbus-x11 at-spi2-core
+xfce4 xfce4-terminal xfce4-whiskermenu-plugin xfce4-pulseaudio-plugin xfce4-power-manager xfce4-notifyd
+conky-all dmz-cursor-theme
+# visual estilo macOS: dock, compositor (blur, sombras, animações), Finder
+plank picom thunar thunar-archive-plugin thunar-volman tumbler gvfs gvfs-backends
+# rede, som, energia, bluetooth
+network-manager network-manager-gnome
+pipewire pipewire-pulse pipewire-bin wireplumber pavucontrol alsa-utils
+upower brightnessctl bluez blueman
+# navegadores (sem Firefox): nativo + agêntico (Chromium com CDP)
+chromium chromium-l10n
+# agente: controle de mouse/teclado, captura, OCR, acessibilidade
+xdotool wmctrl xclip maim slop tesseract-ocr tesseract-ocr-por tesseract-ocr-eng
+python3-xlib python3-pyatspi gir1.2-atspi-2.0 libnotify-bin
+# python e utilitários
+python3 python3-gi gir1.2-gtk-3.0 gir1.2-notify-0.7 python3-venv python3-pip python3-cairo
+cron sqlite3 curl ca-certificates jq espeak-ng sox libgomp1
+polkitd pkexec flatpak
+# apps do dia a dia
+gnome-calendar gnome-weather gnome-disk-utility baobab rhythmbox
+evince mousepad ristretto file-roller galculator
+# instalador
+calamares calamares-settings-debian
+qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtqml-workerscript
+grub-efi-amd64-bin grub-pc-bin efibootmgr os-prober cryptsetup
+cracklib-runtime squashfs-tools btrfs-progs
+# locale
+locales keyboard-configuration console-setup tzdata
+
+# 0.2 (instalados na etapa de integração)
+dconf-cli
+systemd-zram-generator
+python3-venv
+patchelf
+sudo
+mesa-utils
+xfce4-power-manager-plugins
+xdg-user-dirs

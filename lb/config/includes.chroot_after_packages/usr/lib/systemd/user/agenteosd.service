@@ -1,0 +1,13 @@
+[Unit]
+Description=AGENTE/OS — agenteosd (painéis, API, eventos, voz, agenda e rotinas)
+ConditionKernelCommandLine=!boot=live
+After=default.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/lib/agenteos/agenteosd.py
+Restart=on-failure
+Environment=PYTHONUNBUFFERED=1
+RestartSec=2
+
+[Install]
+WantedBy=default.target

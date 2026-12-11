@@ -1,0 +1,13 @@
+#!/bin/sh
+# AGENTE/OS — liga/desliga o MODO AVANÇADO (telemetria técnica). Desligado por padrão.
+# Uso: agenteos-telemetria on|off|toggle|status
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/agenteos"
+set_flag() { python3 -c "import sys;sys.path.insert(0,'/usr/lib/agenteos');import agenteos_comum as A;A.salvar(telemetria=$1)"; }
+ligado() { python3 -c "import sys;sys.path.insert(0,'/usr/lib/agenteos');import agenteos_comum as A;sys.exit(0 if A.ler().get('telemetria') else 1)"; }
+case "${1:-status}" in
+  on|ligar)   set_flag True;  pgrep -u "$USER" -f telemetria.conf >/dev/null || (conky -d -c /usr/share/agenteos/conky/telemetria.conf >/dev/null 2>&1); echo "modo avançado: LIGADO" ;;
+  off|desligar) set_flag False; pkill -u "$USER" -f telemetria.conf; echo "modo avançado: DESLIGADO" ;;
+  toggle) if ligado; then "$0" off; else "$0" on; fi ;;
+  status) if ligado; then echo "modo avançado: LIGADO"; else echo "modo avançado: DESLIGADO"; fi ;;
+  *) echo "uso: agenteos-telemetria on|off|toggle|status"; exit 2 ;;
+esac

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pixel Agents
+Comment=Veja os agentes trabalhando em pixel art
+Exec=agenteos-central #/pixel
+Icon=agenteos-pixel
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=AgenteOS-Central

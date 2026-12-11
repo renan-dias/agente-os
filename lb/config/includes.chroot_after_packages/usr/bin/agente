@@ -1,0 +1,5 @@
+#!/bin/sh
+# CLI do Núcleo (fork nativo do OpenClaw) com o estado do AGENTE/OS. Ex.: agente status | agente agent --message "oi"
+export PATH="/opt/agenteos/node/bin:/opt/agenteos/nucleo/bin:$PATH"
+export OPENCLAW_STATE_DIR="$HOME/.agenteos/nucleo" OPENCLAW_GATEWAY_TOKEN="$(cat "$HOME/.agenteos/nucleo/token" 2>/dev/null)"
+exec openclaw "$@"

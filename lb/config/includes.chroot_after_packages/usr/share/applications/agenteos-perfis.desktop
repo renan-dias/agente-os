@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Perfis do sistema
+Comment=Gráficos, IA, Produtividade e Gaming
+Exec=agenteos-central #/perfis
+Icon=agenteos-perfis
+Terminal=false
+Categories=Settings;System;
+StartupWMClass=AgenteOS-Central

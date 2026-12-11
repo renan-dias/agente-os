@@ -1,0 +1,10 @@
+[Unit]
+Description=AGENTE/OS - ajuste fino local do agente (LoRA) com o uso do usuario
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+CPUWeight=10
+ExecStart=/usr/bin/agenteos-finetune treinar

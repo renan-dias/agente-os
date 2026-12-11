@@ -1,0 +1,9 @@
+// AGENTE/OS 0.3 — no primeiro boot, o montador instala os pacotes dos perfis sem pedir senha de novo
+// (a senha já foi criada no instalador). Vale só para usuários do grupo sudo e só enquanto o
+// arquivo /var/lib/agenteos/primeiro-boot-pendente existir (o montador apaga no fim).
+polkit.addRule(function (action, subject) {
+  if (action.id == "org.agenteos.montador" && subject.isInGroup("sudo")) {
+    try { polkit.spawn(["/usr/bin/test", "-e", "/var/lib/agenteos/primeiro-boot-pendente"]); return polkit.Result.YES; }
+    catch (e) { return polkit.Result.AUTH_ADMIN; }
+  }
+});

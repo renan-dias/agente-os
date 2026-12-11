@@ -1,0 +1,7 @@
+#!/bin/sh
+# agenteos-falar "texto"  — fala com a voz do agente (Piper pt-BR)
+T="$*"; [ -z "$T" ] && T=$(cat)
+python3 - "$T" <<'PY'
+import sys; sys.path.insert(0, "/usr/lib/agenteos")
+import agenteosd; agenteosd.falar(sys.argv[1], esperar=True)
+PY

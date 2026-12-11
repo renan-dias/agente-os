@@ -1,0 +1,5 @@
+[Desktop Entry]
+Name=AGENTE/OS — Instalação
+Comment=Ambiente mínimo do pendrive: só o instalador (Calamares)
+Exec=/usr/lib/agenteos/sessao-instalador.sh
+Type=Application

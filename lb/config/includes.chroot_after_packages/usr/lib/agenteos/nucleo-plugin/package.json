@@ -1,0 +1,8 @@
+{
+  "name": "@agenteos/nucleo-plugin",
+  "version": "0.2.0",
+  "description": "Ponte entre o Núcleo (fork do OpenClaw) e o AGENTE/OS: ferramentas de desktop, voz, agenda e eventos para os painéis.",
+  "type": "module",
+  "license": "MIT",
+  "openclaw": { "extensions": ["./index.js"] }
+}

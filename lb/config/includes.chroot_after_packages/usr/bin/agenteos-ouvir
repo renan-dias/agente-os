@@ -1,0 +1,6 @@
+#!/bin/sh
+# agenteos-ouvir [segundos] — grava do microfone e transcreve com whisper.cpp
+python3 - "${1:-5}" <<'PY'
+import sys; sys.path.insert(0, "/usr/lib/agenteos")
+import agenteosd; print(agenteosd.ouvir(int(sys.argv[1])))
+PY

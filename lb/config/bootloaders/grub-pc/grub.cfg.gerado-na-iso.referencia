@@ -1,0 +1,19 @@
+source /boot/grub/config.cfg
+
+menuentry "Experimentar o AGENTE/OS (live)" --hotkey=l {
+	linux	/live/vmlinuz-6.12.117+deb13-amd64 boot=live components quiet splash locales=pt_BR.UTF-8 keyboard-layouts=br keyboard-model=abnt2 timezone=America/Sao_Paulo username=agente user-fullname=Agente hostname=agenteos findiso=${iso_path}
+	initrd	/live/initrd.img-6.12.117+deb13-amd64
+}
+menuentry "Instalar o AGENTE/OS (abre o instalador)" --hotkey=i {
+	linux	/live/vmlinuz-6.12.117+deb13-amd64 boot=live components quiet splash locales=pt_BR.UTF-8 keyboard-layouts=br keyboard-model=abnt2 timezone=America/Sao_Paulo username=agente user-fullname=Agente hostname=agenteos findiso=${iso_path} agenteos.instalar
+	initrd	/live/initrd.img-6.12.117+deb13-amd64
+}
+menuentry "Modo seguro (vídeo básico)" --hotkey=s {
+	linux	/live/vmlinuz-6.12.117+deb13-amd64 boot=live components quiet splash locales=pt_BR.UTF-8 keyboard-layouts=br keyboard-model=abnt2 timezone=America/Sao_Paulo username=agente user-fullname=Agente hostname=agenteos findiso=${iso_path} nomodeset
+	initrd	/live/initrd.img-6.12.117+deb13-amd64
+}
+if [ "${grub_platform}" = "efi" ]; then
+	menuentry "Configurações do firmware (UEFI)" --hotkey=f {
+		fwsetup
+	}
+fi

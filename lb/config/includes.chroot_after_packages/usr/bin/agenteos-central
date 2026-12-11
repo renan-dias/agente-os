@@ -1,0 +1,7 @@
+#!/bin/sh
+# Abre a Central do AGENTE/OS (painéis) numa janela de app. Uso: agenteos-central [#/rota] | --url URL
+ROTA="${1:-#/inicio}"; URL="http://127.0.0.1:7700/$ROTA"
+[ "$1" = "--url" ] && URL="$2"
+for i in $(seq 1 40); do curl -s -o /dev/null http://127.0.0.1:7700/api/estado && break; systemctl --user start agenteosd.service 2>/dev/null; sleep 0.5; done
+exec chromium --app="$URL" --class=AgenteOS-Central --user-data-dir="$HOME/.agenteos/chromium-app" --no-first-run --no-default-browser-check \
+  --disable-features=Translate,MediaRouter --password-store=basic --window-size=1320,840 --force-dark-mode ${AGENTEOS_CHROMIUM_FLAGS:-} >/dev/null 2>&1

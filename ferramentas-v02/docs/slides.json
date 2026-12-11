@@ -1,0 +1,227 @@
+[
+ {
+  "capa": true,
+  "rotulo": "apresentação",
+  "titulo": "Uma distribuição Linux feita para agentes",
+  "itens": [
+   "Debian 13 · OpenClaw (fork) · llama.cpp · Piper · whisper.cpp",
+   "Instalador separado · OOBE agêntico · Pixel Agents nativo",
+   "23/11/2026 · Renan Barbono · Industrial, Varginha/MG"
+  ],
+  "img": "capturas/23-desktop-dock-widgets.png"
+ },
+ {
+  "rotulo": "o que mudou",
+  "titulo": "Instalar é uma coisa. O sistema, outra.",
+  "itens": [
+   "O pendrive abre só a sessão de instalação: fundo, barra e Calamares",
+   "Nada do agente roda no live",
+   "No fim, pos-instalacao.sh remove o instalador do sistema",
+   "No 1º login começa a configuração agêntica"
+  ],
+  "img": "capturas/02-live-instalador.png",
+  "legenda": "captura real · QEMU/KVM 1280x800"
+ },
+ {
+  "rotulo": "instalação",
+  "titulo": "Calamares, do jeito Linux",
+  "itens": [
+   "Localização America/Sao_Paulo, teclado ABNT2",
+   "Partições, usuário, resumo",
+   "Slides do AGENTE/OS durante a cópia",
+   "Instalação completa testada na VM"
+  ],
+  "img": "capturas/09-calamares-instalando.png"
+ },
+ {
+  "rotulo": "oobe",
+  "titulo": "Depois do login: o agente nasce",
+  "itens": [
+   "Nome, personalidade e logo",
+   "Cérebro: local, baixar maior ou nuvem",
+   "Voz, perfis, contas, privacidade",
+   "Configura e liga Núcleo e LLM local"
+  ],
+  "img": "capturas/15-oobe-cerebro.png"
+ },
+ {
+  "rotulo": "oobe",
+  "titulo": "Tudo no ar em menos de um minuto",
+  "itens": [
+   "Configuração salva e Núcleo configurado",
+   "LLM local e Núcleo iniciados",
+   "Agendador sincronizado com o cron",
+   "Download do modelo e perfis em segundo plano"
+  ],
+  "img": "capturas/22-oobe-pronto.png"
+ },
+ {
+  "rotulo": "núcleo",
+  "titulo": "O 'openbot' nativo: fork do OpenClaw",
+  "itens": [
+   "OpenClaw 2026.11.7, licença MIT",
+   "Serviço systemd do usuário, porta 18789",
+   "Plugin agenteos: tela, mouse, voz, agenda, rotinas",
+   "Navegador por CDP · local ou nuvem",
+   "!CopilotKit/OpenBot e nightly-labs/openbot descartados"
+  ],
+  "img": "capturas/29-central-agentes.png"
+ },
+ {
+  "rotulo": "interface",
+  "titulo": "Nothing OS encontra o macOS",
+  "itens": [
+   "Matriz de pontos, preto, branco e vermelho",
+   "Dock Plank, barra superior, widgets",
+   "Finder (Thunar) e efeitos (picom)",
+   "Blur com GPU; xrender em VM"
+  ],
+  "img": "capturas/24-finder-thunar.png"
+ },
+ {
+  "rotulo": "chacoalhar",
+  "titulo": "Chacoalhe o mouse e pergunte",
+  "itens": [
+   "Detector a 60 Hz: 4 inversões rápidas",
+   "Recortar área com OCR (Tesseract)",
+   "Capturar bloco, tela inteira",
+   "Copiar, falar ou inserir na janela"
+  ],
+  "img": "capturas/27-chacoalhar-recorte-ocr.png",
+  "legenda": "recorte lido por OCR e resposta do LLM local"
+ },
+ {
+  "rotulo": "painéis",
+  "titulo": "Uma central para tudo",
+  "itens": [
+   "Início, Agentes, Tarefas (cron)",
+   "Agenda, Rotinas, Aprendizado",
+   "Modelos, Navegadores",
+   "Configurações e Perfis"
+  ],
+  "img": "capturas/28-central-inicio.png"
+ },
+ {
+  "rotulo": "pixel agents",
+  "titulo": "Veja os agentes trabalhando",
+  "itens": [
+   "Escritório em pixel art, nativo",
+   "Cada agente reage a eventos reais",
+   "Núcleo, Escritor, Navegador, Olho, Mãos",
+   "Voz, Ouvido, Agendador, Aprendiz"
+  ],
+  "img": "capturas/30-central-pixel.png"
+ },
+ {
+  "rotulo": "organização",
+  "titulo": "Cron, agenda e rotinas",
+  "itens": [
+   "Tarefas em linguagem natural viram cron",
+   "Agenda com lembretes falados, exporta iCal",
+   "Rotinas: sequências de passos",
+   "O Aprendiz sugere rotinas pelo uso"
+  ],
+  "img": "capturas/32-central-agenda.png"
+ },
+ {
+  "rotulo": "aprendizado",
+  "titulo": "O sistema aprende com você",
+  "itens": [
+   "Apps em foco e tempo de uso (SQLite local)",
+   "Comandos só se você ligar",
+   "Sugestões de rotina",
+   "Nada sai do computador"
+  ],
+  "img": "capturas/34-central-aprendizado.png"
+ },
+ {
+  "rotulo": "modelos",
+  "titulo": "Como o LM Studio, só que nativo",
+  "itens": [
+   "Busca e download no Hugging Face",
+   "Recomendados para a RAM da máquina",
+   "Servidor llama.cpp com API OpenAI",
+   "Chat de teste: rápido ou agente"
+  ],
+  "img": "capturas/39-modelos-descobrir-hf.png"
+ },
+ {
+  "rotulo": "nuvem",
+  "titulo": "Outras IAs quando quiser",
+  "itens": [
+   "OpenAI, Anthropic, Gemini, OpenRouter",
+   "Chaves só neste computador (0600)",
+   "O local fica de reserva sem internet"
+  ],
+  "img": "capturas/41-modelos-nuvem.png"
+ },
+ {
+  "rotulo": "navegadores",
+  "titulo": "Dois navegadores, sem Firefox",
+  "itens": [
+   "Chromium: o seu, com suas senhas",
+   "Navegador agêntico: perfil separado, CDP 9222",
+   "O Núcleo abre, lê, clica e preenche"
+  ],
+  "img": "capturas/45-navegador-agentico-cdp.png"
+ },
+ {
+  "rotulo": "perfis",
+  "titulo": "Distribua o sistema do seu jeito",
+  "itens": [
+   "Gráficos: Mesa, Vulkan, NVIDIA",
+   "IA: Python, compiladores, OpenCL, zram",
+   "Produtividade: LibreOffice, PDFs, senhas",
+   "Gaming: Steam, GameMode, MangoHud, Lutris"
+  ],
+  "img": "capturas/38-central-perfis.png"
+ },
+ {
+  "rotulo": "testes",
+  "titulo": "O que foi testado de verdade",
+  "itens": [
+   "Instalação + OOBE completos na VM",
+   "LLM local respondeu (barra e chat)",
+   "Núcleo criou evento real com Qwen3-4B (host)",
+   "Recorte + OCR, Chromium e agêntico abrem",
+   "!Com Qwen2.5 1.5B o agente disse que fez, mas não fez"
+  ],
+  "img": "capturas/47-agenda-sem-evento-modelo-1.5b-alucinou.png",
+  "legenda": "honestidade: agenda vazia após o modo agente com modelo pequeno"
+ },
+ {
+  "rotulo": "correções",
+  "titulo": "Bugs achados e corrigidos",
+  "itens": [
+   "picom glx travava a tela em VM",
+   "Barra do chacoalhar abria invisível",
+   "Núcleo recusava pasta com umask 002",
+   "Conflito de porta do agenteosd no 1º login",
+   "!Pendentes: textos do Calamares, nome da GPU no OOBE"
+  ],
+  "img": "capturas/43-nucleo-no-ar-apos-correcao-umask.png"
+ },
+ {
+  "rotulo": "código aberto",
+  "titulo": "Feito de projetos livres",
+  "itens": [
+   "OpenClaw, Node.js, llama.cpp, whisper.cpp: MIT",
+   "Piper: GPL-3 · Qwen2.5: Apache-2.0",
+   "Calamares, XFCE, Plank, Chromium, Tesseract…",
+   "Fontes Doto e Geist: OFL · créditos no sistema"
+  ]
+ },
+ {
+  "rotulo": "entrega",
+  "titulo": "Como baixar e instalar",
+  "itens": [
+   "Drive: 27 partes de 95 MB + SHA256",
+   "cat agenteos-v0.2-amd64.iso.part* > agenteos-v0.2-amd64.iso",
+   "Grave com Etcher ou Ventoy",
+   "VM: 4 GB de RAM e 30 GB de disco",
+   "Fonte + scripts no tar"
+  ],
+  "img": "capturas/51-iso-final-boot-live-calamares.png",
+  "legenda": "iso final bootando até o calamares"
+ }
+]

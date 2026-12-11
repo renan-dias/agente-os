@@ -1,0 +1,12 @@
+[Unit]
+Description=AGENTE/OS — prepara o pendrive para a sessão de instalação
+ConditionKernelCommandLine=boot=live
+Before=lightdm.service display-manager.service
+After=live-config.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'mkdir -p /etc/lightdm/lightdm.conf.d && printf "[Seat:*]\\nautologin-user=instalador\\nautologin-session=agenteos-instalador\\nuser-session=agenteos-instalador\\n" > /etc/lightdm/lightdm.conf.d/90-agenteos-live.conf'
+
+[Install]
+WantedBy=multi-user.target

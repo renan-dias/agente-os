@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+"""AGENTE/OS 0.3 — ferramentas de pentest ÉTICO do agente Sentinela. Só age dentro do escopo autorizado pelo usuário
+(campo "escopo" do agente em ~/.agenteos/agentes.json, definido no primeiro boot). Uso:
+  agenteos-seguranca varrer <ip|rede>      nmap -sV nas 100 portas mais comuns
+  agenteos-seguranca capturar [n]          tcpdump de n pacotes (padrão 50) na interface padrão
+  agenteos-seguranca escopo                mostra o escopo autorizado"""
+import sys, os, json, ipaddress, subprocess, shutil
+CFG = os.path.expanduser("~/.agenteos/agentes.json")
+
+def escopo():
+    for a in json.load(open(CFG))["agentes"]:
+        if a.get("perfil") == "hacking": return [ipaddress.ip_network(x.strip(), strict=False) for x in (a.get("escopo") or "127.0.0.1").split(",") if x.strip()]
+    return [ipaddress.ip_network("127.0.0.1/32")]
+
+def dentro(alvo):
+    try: rede = ipaddress.ip_network(alvo, strict=False)
+    except ValueError: return False   # nomes de host não são aceitos: o escopo é por IP/rede
+    return any(rede.subnet_of(e) if rede.version == e.version else False for e in escopo())
+
+def main():
+    if len(sys.argv) < 2: print(__doc__); return 2
+    cmd = sys.argv[1]
+    if cmd == "escopo": print(", ".join(map(str, escopo()))); return 0
+    if cmd == "varrer":
+        alvo = sys.argv[2] if len(sys.argv) > 2 else ""
+        if not dentro(alvo): print(f"RECUSADO: {alvo} está fora do escopo autorizado ({', '.join(map(str, escopo()))})."); return 3
+        if not shutil.which("nmap"): print("nmap não está instalado (perfil hacking)"); return 4
+        return subprocess.run(["nmap", "-sV", "-T4", "--top-ports", "100", "--open", alvo]).returncode
+    if cmd == "capturar":
+        n = sys.argv[2] if len(sys.argv) > 2 else "50"
+        if shutil.which("tshark"): return subprocess.run(["tshark", "-c", n, "-n"]).returncode
+        return subprocess.run(["tcpdump", "-c", n, "-n"]).returncode
+    print(__doc__); return 2
+
+if __name__ == "__main__":
+    sys.exit(main())

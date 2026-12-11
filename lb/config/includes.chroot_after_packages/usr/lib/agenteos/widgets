@@ -1,0 +1,18 @@
+#!/bin/sh
+# AGENTE/OS — no login: aplica o papel de parede em todos os monitores (uma vez) e inicia os widgets.
+IMG=/usr/share/backgrounds/agenteos/agenteos-1920x1080.png
+FLAG="${XDG_CONFIG_HOME:-$HOME/.config}/agenteos/.papel-aplicado"
+sleep 3
+if [ ! -e "$FLAG" ]; then
+  for m in $(xrandr --listmonitors 2>/dev/null | awk 'NR>1{print $4}'); do
+    for w in 0 1; do
+      xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor$m/workspace$w/last-image -n -t string -s "$IMG"
+      xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor$m/workspace$w/image-style -n -t int -s 5
+    done
+  done
+  mkdir -p "$(dirname "$FLAG")"; touch "$FLAG"
+fi
+pkill -u "$USER" -f /usr/share/agenteos/conky/ 2>/dev/null
+conky -d -c /usr/share/agenteos/conky/painel.conf >/dev/null 2>&1
+agenteos-telemetria status | grep -q ": LIGADO" && conky -d -c /usr/share/agenteos/conky/telemetria.conf >/dev/null 2>&1
+exit 0

@@ -1,0 +1,4 @@
+// AGENTE/OS: o usuário administrador (grupo sudo) com sessão ativa instala perfis sem digitar a senha de novo.
+polkit.addRule(function(action, subject) {
+  if (action.id == "org.agenteos.perfil" && subject.local && subject.active && subject.isInGroup("sudo")) return polkit.Result.YES;
+});

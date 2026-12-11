@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Central do Agente
+Comment=Painel do AGENTE/OS: agentes, tarefas, agenda, rotinas
+Exec=agenteos-central #/inicio
+Icon=agenteos-central
+Terminal=false
+Categories=System;Utility;
+StartupWMClass=AgenteOS-Central

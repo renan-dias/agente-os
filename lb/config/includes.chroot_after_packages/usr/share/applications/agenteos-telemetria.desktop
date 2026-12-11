@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Telemetria (modo avançado)
+Comment=Liga ou desliga o painel técnico de CPU, RAM, GPU e temperatura
+Exec=agenteos-telemetria toggle
+Icon=agenteos-telemetria
+Categories=System;Monitor;

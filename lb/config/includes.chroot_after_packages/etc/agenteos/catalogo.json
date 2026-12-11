@@ -1,0 +1,32 @@
+{
+  "_obs": "Modelos abertos em GGUF (quantização Q4_K_M). Nada é baixado no build: o usuário escolhe e baixa depois.",
+  "modelos": [
+    {"id": "qwen2.5-0.5b", "nome": "Qwen2.5 0.5B Instruct", "tamanho": "0,4 GB", "ram": "2 GB", "licenca": "Apache-2.0",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+     "base_hf": "Qwen/Qwen2.5-0.5B-Instruct"},
+    {"id": "qwen2.5-1.5b", "nome": "Qwen2.5 1.5B Instruct", "tamanho": "1,1 GB", "ram": "4 GB", "licenca": "Apache-2.0",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+     "base_hf": "Qwen/Qwen2.5-1.5B-Instruct"},
+    {"id": "qwen2.5-3b", "nome": "Qwen2.5 3B Instruct", "tamanho": "2,1 GB", "ram": "6 GB", "licenca": "Qwen Research (não comercial)",
+     "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf",
+     "base_hf": "Qwen/Qwen2.5-3B-Instruct"},
+    {"id": "llama3.2-3b", "nome": "Llama 3.2 3B Instruct", "tamanho": "2,0 GB", "ram": "6 GB", "licenca": "Llama 3.2 Community",
+     "url": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+     "base_hf": "meta-llama/Llama-3.2-3B-Instruct"},
+    {"id": "gemma2-2b", "nome": "Gemma 2 2B it", "tamanho": "1,7 GB", "ram": "5 GB", "licenca": "Gemma Terms of Use",
+     "url": "https://huggingface.co/bartowski/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it-Q4_K_M.gguf",
+     "base_hf": "google/gemma-2-2b-it"},
+    {"id": "phi3.5-mini", "nome": "Phi-3.5 mini instruct", "tamanho": "2,4 GB", "ram": "7 GB", "licenca": "MIT",
+     "url": "https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q4_K_M.gguf",
+     "base_hf": "microsoft/Phi-3.5-mini-instruct"}
+  ],
+  "llama_cpp": {"repo": "ggml-org/llama.cpp", "padrao_asset": "bin-ubuntu-x64.tar.gz"},
+  "vozes": [
+    {"id": "pt_BR-faber-medium", "nome": "Faber (masculina, média)", "caminho": "pt/pt_BR/faber/medium"},
+    {"id": "pt_BR-cadu-medium", "nome": "Cadu (masculina, média)", "caminho": "pt/pt_BR/cadu/medium"},
+    {"id": "pt_BR-jeff-medium", "nome": "Jeff (masculina, média)", "caminho": "pt/pt_BR/jeff/medium"},
+    {"id": "pt_BR-edresson-low", "nome": "Edresson (masculina, leve)", "caminho": "pt/pt_BR/edresson/low"}
+  ],
+  "piper": {"pip": "piper-tts==1.8.0", "obs": "Piper (OHF-Voice/piper1-gpl) instalado num venv; o binário antigo de 2023 não lê os .onnx.json atuais das vozes"},
+  "vozes_base": "https://huggingface.co/rhasspy/piper-voices/resolve/main"
+}

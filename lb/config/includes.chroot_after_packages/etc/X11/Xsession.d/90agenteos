@@ -1,0 +1,2 @@
+export ADW_DEBUG_COLOR_SCHEME=prefer-dark
+export GTK_THEME_VARIANT=dark

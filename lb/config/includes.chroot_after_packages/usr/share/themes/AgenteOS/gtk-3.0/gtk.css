@@ -1,0 +1,62 @@
+/* AGENTE/OS — tema GTK3. Base: Adwaita escuro embutido no GTK; aqui viramos tudo para preto/branco/cinza.
+   Regra: nenhuma cor além de cinzas, e o vermelho #E8302A só em ações destrutivas/alertas. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color theme_bg_color #050505;
+@define-color theme_fg_color #F5F5F5;
+@define-color theme_base_color #0B0B0B;
+@define-color theme_text_color #F5F5F5;
+@define-color theme_selected_bg_color #F5F5F5;
+@define-color theme_selected_fg_color #000000;
+@define-color insensitive_fg_color #5A5A5A;
+@define-color borders #2A2A2A;
+@define-color accent_red #E8302A;
+
+* { outline-color: alpha(#F5F5F5, 0.4); -gtk-secondary-caret-color: #F5F5F5; caret-color: #F5F5F5; }
+window, .background, dialog, popover, .view, treeview, textview text, iconview { background-color: #050505; color: #F5F5F5; }
+.view:selected, treeview:selected, iconview:selected, row:selected, *:selected, selection,
+label selection, entry selection, textview text selection { background-color: #F5F5F5; color: #000000; }
+headerbar, .titlebar, menubar, toolbar, .toolbar, .sidebar, placessidebar list, .navigation-sidebar { background: #000000; color: #F5F5F5; border-color: #1C1C1C; box-shadow: none; }
+button { background: #111111; color: #F5F5F5; border: 1px solid #2A2A2A; border-radius: 999px; box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; }
+button:hover { border-color: #808080; background: #161616; }
+button:active, button:checked { background: #F5F5F5; color: #000000; border-color: #F5F5F5; }
+button.flat { background: transparent; border-color: transparent; }
+button.flat:hover { background: #161616; }
+button.suggested-action, button.default { background: #F5F5F5; color: #000000; border-color: #F5F5F5; }
+button.destructive-action { background: transparent; color: #E8302A; border-color: #E8302A; }
+entry, spinbutton:not(.vertical), combobox button.combo { background: #0B0B0B; color: #F5F5F5; border: 1px solid #2A2A2A; border-radius: 12px; box-shadow: none; }
+entry:focus { border-color: #F5F5F5; box-shadow: none; }
+switch { background: #1C1C1C; border: 1px solid #2A2A2A; border-radius: 999px; }
+switch:checked { background: #F5F5F5; border-color: #F5F5F5; }
+switch slider { background: #808080; border: none; border-radius: 999px; box-shadow: none; }
+switch:checked slider { background: #000000; }
+scale trough, progressbar trough, levelbar trough { background: #1C1C1C; border: none; border-radius: 999px; }
+scale highlight, progressbar progress, levelbar block.filled { background: #F5F5F5; border: none; border-radius: 999px; }
+scale slider { background: #F5F5F5; border: 2px solid #050505; border-radius: 999px; }
+check, radio { background: #050505; border: 1px solid #808080; color: #000000; }
+check:checked, radio:checked { background: #F5F5F5; border-color: #F5F5F5; color: #000000; }
+notebook > header { background: #000000; border-color: #1C1C1C; }
+notebook > header tab:checked { box-shadow: inset 0 -2px #F5F5F5; color: #F5F5F5; }
+scrollbar slider { background: #3A3A3A; border-radius: 999px; min-width: 6px; min-height: 6px; }
+scrollbar { background: transparent; border: none; }
+menu, .menu, .context-menu { background: #0B0B0B; border: 1px solid #2A2A2A; border-radius: 14px; padding: 6px; }
+menuitem:hover, menu menuitem:hover { background: #F5F5F5; color: #000000; border-radius: 10px; }
+tooltip, tooltip.background { background: #F5F5F5; color: #000000; border-radius: 10px; }
+tooltip * { color: #000000; }
+link, *:link { color: #F5F5F5; text-decoration: underline; }
+.error, .warning, label.error { color: #E8302A; }
+infobar.error > revealer > box { background: #E8302A; color: #000000; }
+/* Painel XFCE: barra preta; dock arredondado */
+.xfce4-panel { background-color: #000000; color: #F5F5F5; font-family: "Geist"; }
+.xfce4-panel button { border: none; background: transparent; border-radius: 999px; }
+.xfce4-panel button:hover { background: #1C1C1C; }
+.xfce4-panel button:checked { background: #F5F5F5; color: #000000; }
+#XfcePanelWindow { border-radius: 0; }
+#XfcePanelWindow.xfce4-panel:last-child { }
+/* Notificações (xfce4-notifyd) */
+#XfceNotifyWindow { background: #0B0B0B; border: 1px solid #2A2A2A; border-radius: 22px; color: #F5F5F5; }
+#XfceNotifyWindow #summary { font-family: "Geist"; font-weight: bold; }
+#XfceNotifyWindow progressbar progress { background: #F5F5F5; }
+/* Whisker menu */
+#whiskermenu-window { background: #050505; border: 1px solid #2A2A2A; border-radius: 22px; }
+#whiskermenu-window button { border-radius: 999px; }

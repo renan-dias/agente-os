@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action><icon>agenteos</icon><name>Núcleo: resumir este arquivo</name><unique-id>agenteos-resumir</unique-id>
+<command>agenteos-arquivo resumir %f</command><description>O Núcleo lê e resume o arquivo (resultado em .resumir.md)</description>
+<patterns>*</patterns><text-files/><other-files/></action>
+<action><icon>agenteos</icon><name>Núcleo: explicar este arquivo</name><unique-id>agenteos-explicar</unique-id>
+<command>agenteos-arquivo explicar %f</command><description>Explica o que o arquivo faz, para iniciantes</description>
+<patterns>*</patterns><text-files/><other-files/></action>
+<action><icon>agenteos</icon><name>Núcleo: revisar este arquivo</name><unique-id>agenteos-revisar</unique-id>
+<command>agenteos-arquivo revisar %f</command><description>Aponta problemas e melhorias</description>
+<patterns>*</patterns><text-files/></action>
+<action><icon>agenteos</icon><name>Abrir terminal com o agente aqui</name><unique-id>agenteos-terminal</unique-id>
+<command>xfce4-terminal --working-directory=%f -x sh -c 'agente; exec bash'</command><description>Terminal nesta pasta com o agente</description>
+<patterns>*</patterns><directories/></action>
+</actions>

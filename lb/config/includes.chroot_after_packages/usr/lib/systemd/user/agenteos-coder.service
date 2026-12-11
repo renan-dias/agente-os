@@ -1,0 +1,13 @@
+[Unit]
+Description=AGENTE/OS — modelo de código (Qwen2.5-Coder, 127.0.0.1:8089) que gera os widgets
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+Slice=agenteos-ia.slice
+Nice=12
+ExecStart=/usr/lib/agenteos/coder-servico.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

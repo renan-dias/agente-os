@@ -1,0 +1,16 @@
+[Unit]
+Description=AGENTE/OS — Escritório dos agentes (fork do Pixel Agents, MIT) em 127.0.0.1:3100
+ConditionKernelCommandLine=!boot=live
+After=agenteosd.service
+
+[Service]
+Slice=agenteos-ia.slice
+Nice=8
+Environment=PATH=/opt/agenteos/node/bin:/usr/bin:/bin
+WorkingDirectory=/opt/agenteos/escritorio
+ExecStart=/opt/agenteos/node/bin/node /opt/agenteos/escritorio/dist/cli.js --port 3100 --host 127.0.0.1 --no-terminal
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

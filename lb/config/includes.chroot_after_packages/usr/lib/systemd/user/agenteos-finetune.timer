@@ -1,0 +1,10 @@
+[Unit]
+Description=AGENTE/OS - ajuste fino semanal (DESLIGADO por padrao; ative com: systemctl --user enable --now agenteos-finetune.timer)
+
+[Timer]
+OnCalendar=Sun 03:00
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

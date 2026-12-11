@@ -1,0 +1,24 @@
+#!/bin/sh
+# AGENTE/OS 0.3 — confere se o instalador e o modo live foram removidos do sistema instalado. --json para a Central.
+FALHAS=0; SAIDA=""
+item() { # nome ok(0/1) detalhe
+  SAIDA="$SAIDA$1|$2|$3
+"; [ "$2" = 1 ] || FALHAS=$((FALHAS+1)); }
+for p in calamares calamares-settings-debian live-boot live-boot-initramfs-tools live-config live-config-systemd live-tools user-setup; do
+  if dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed"; then item "pacote $p" 0 "ainda instalado"; else item "pacote $p" 1 "removido"; fi
+done
+for f in /usr/bin/calamares /etc/calamares /usr/share/applications/calamares.desktop /usr/share/applications/install-debian.desktop \
+         /usr/share/xsessions/agenteos-instalador.desktop /etc/lightdm/lightdm.conf.d/90-agenteos-live.conf /etc/xdg/autostart/calamares-desktop-icon.desktop \
+         /usr/lib/agenteos/sessao-instalador.sh /usr/lib/agenteos/fundo-instalador.py /etc/systemd/system/agenteos-live.service /etc/systemd/system/agenteos-live-vt.service \
+         /usr/lib/systemd/system/agenteos-live.service /usr/lib/systemd/system/agenteos-live-vt.service /lib/live /etc/live; do
+  if [ -e "$f" ]; then item "$f" 0 "ainda existe"; else item "$f" 1 "removido"; fi
+done
+if grep -rqs "calamares\|install-debian" /etc/xdg/plank /usr/share/agenteos/plank /home/*/.config/plank 2>/dev/null; then item "atalho no dock" 0 "ainda aparece"; else item "atalho no dock" 1 "removido"; fi
+if lsinitramfs /boot/initrd.img-"$(uname -r)" 2>/dev/null | grep -q "scripts/live"; then item "initramfs sem live-boot" 0 "script live no initrd"; else item "initramfs sem live-boot" 1 "ok"; fi
+if [ "$1" = "--json" ]; then
+  printf '%s' "$SAIDA" | python3 -c 'import sys,json;l=[x.split("|",2) for x in sys.stdin.read().splitlines() if x];print(json.dumps({"falhas":sum(1 for x in l if x[1]!="1"),"itens":[{"item":a,"ok":b=="1","det":c} for a,b,c in l]},ensure_ascii=False))'
+else
+  printf '%s' "$SAIDA" | while IFS='|' read -r n ok d; do [ "$ok" = 1 ] && echo "  OK    $n — $d" || echo "  FALHA $n — $d"; done
+  [ $FALHAS = 0 ] && echo "== instalador e modo live REMOVIDOS por completo" || echo "== $FALHAS item(ns) do instalador ainda presente(s)"
+fi
+exit $FALHAS

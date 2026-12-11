@@ -1,0 +1,9 @@
+{
+  "id": "agenteos",
+  "name": "AGENTE/OS",
+  "description": "Integra o Núcleo ao sistema: mouse e teclado, leitura da tela, fala, agenda, rotinas e eventos para o Pixel Agents.",
+  "categories": ["other"],
+  "contracts": { "tools": ["agenteos_tela", "agenteos_mouse_teclado", "agenteos_falar", "agenteos_agenda", "agenteos_rotinas"] },
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": true }
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Navegador Agêntico
+Comment=Chromium controlado pelo agente (CDP)
+Exec=agenteos-navegador-agentico
+Icon=agenteos-navegador-agentico
+Terminal=false
+Categories=Network;WebBrowser;
+StartupWMClass=AgenteOS-NavegadorAgentico

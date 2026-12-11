@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Finder
+Comment=Arquivos
+Exec=thunar
+Icon=agenteos-finder
+Terminal=false
+Categories=System;FileManager;
+StartupWMClass=Thunar

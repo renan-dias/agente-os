@@ -1,0 +1,54 @@
+#!/bin/bash
+# AGENTE/OS 0.3 — parte root do primeiro boot: instala os pacotes de cada perfil escolhido. Roda via pkexec.
+# A regra polkit 50-agenteos-primeiro-boot.rules libera sem senha SÓ enquanto /var/lib/agenteos/primeiro-boot-pendente existir.
+set -u
+PLANO="${1:-}"; [ -f "$PLANO" ] || { echo "uso: montador-root plano.json"; exit 2; }
+USUARIO=$(jq -r '.usuario' "$PLANO"); export DEBIAN_FRONTEND=noninteractive
+PERFIS=$(jq -r '.perfis[]?' "$PLANO"); FERR=$(jq -r '.ferramentas[]?' "$PLANO"); EXTRAS=$(jq -r '.extras[]?' "$PLANO")
+PK=""; DEB=""
+echo "== AGENTE/OS montador: perfis [$PERFIS] ferramentas [$FERR] extras [$EXTRAS] usuário $USUARIO"
+for p in $PERFIS; do
+  case "$p" in
+    programador)
+      PK="$PK git curl ca-certificates build-essential"
+      for f in $FERR; do case "$f" in
+        node) PK="$PK nodejs npm" ;;
+        python) PK="$PK python3 python3-pip python3-venv pipx" ;;
+        vscodium) DEB="$DEB vscodium" ;;
+        vscode) DEB="$DEB vscode" ;;
+        docker) PK="$PK docker.io docker-compose" ;;
+        sqlite) PK="$PK sqlite3" ;;
+        java) PK="$PK default-jdk" ;;
+      esac; done ;;
+    hacking)
+      echo "wireshark-common wireshark-common/install-setuid boolean true" | debconf-set-selections
+      PK="$PK wireshark tshark nmap tcpdump netcat-openbsd dnsutils whois traceroute" ;;
+  esac
+done
+ok=0
+apt-get update || { echo "!! apt-get update falhou (sem internet?)"; ok=10; }
+if [ -n "$PK" ] && [ $ok = 0 ]; then
+  echo "== apt: $PK"; apt-get install -y --no-install-recommends $PK || { echo "!! apt falhou"; ok=11; }
+fi
+for d in $DEB; do
+  case "$d" in
+    vscodium)
+      URL=$(curl -fsSL https://api.github.com/repos/VSCodium/vscodium/releases/latest | jq -r '.assets[].browser_download_url' | grep -E '_amd64\.deb$' | head -1)
+      echo "== VSCodium: $URL"
+      if [ -n "$URL" ] && curl -fL -o /tmp/codium.deb "$URL"; then apt-get install -y /tmp/codium.deb || ok=12; rm -f /tmp/codium.deb; else echo "!! download do VSCodium falhou"; ok=12; fi ;;
+    vscode)
+      echo "== VS Code (repositório da Microsoft)"
+      curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft.gpg && \
+      echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list && \
+      apt-get update && apt-get install -y code || ok=13 ;;
+  esac
+done
+for p in $PERFIS; do
+  [ "$p" = hacking ] && { groupadd -f wireshark; usermod -aG wireshark "$USUARIO" && echo "== $USUARIO no grupo wireshark"; }
+  [ "$p" = programador ] && echo "$FERR" | grep -qw docker && usermod -aG docker "$USUARIO"
+done
+for e in $EXTRAS; do echo "== perfil extra $e"; /usr/lib/agenteos/perfil-instalar "$e" || ok=14; done
+apt-get clean
+mkdir -p /var/lib/agenteos; echo "$(date -Is) perfis=[$PERFIS] rc=$ok" >> /var/lib/agenteos/primeiro-boot.log
+rm -f /var/lib/agenteos/primeiro-boot-pendente      # fecha a liberação sem senha do polkit
+echo "== montador terminou (rc=$ok)"; exit $ok

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=AGENTE/OS
+Description=Tela de boot monocromática em matriz de pontos
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/agenteos
+ScriptFile=/usr/share/plymouth/themes/agenteos/agenteos.script

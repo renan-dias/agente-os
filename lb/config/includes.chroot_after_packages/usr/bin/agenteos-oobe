@@ -1,0 +1,5 @@
+#!/bin/sh
+# Assistente de configuração agêntica (primeiro login depois da instalação).
+for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:7700/api/estado && break; systemctl --user start agenteosd.service 2>/dev/null; sleep 0.5; done
+exec chromium --app="http://127.0.0.1:7700/#/oobe" --class=AgenteOS-OOBE --user-data-dir="$HOME/.agenteos/chromium-app" --no-first-run \
+  --no-default-browser-check --password-store=basic --start-fullscreen --force-dark-mode --disable-features=Translate ${AGENTEOS_CHROMIUM_FLAGS:-} >/dev/null 2>&1

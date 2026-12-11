@@ -1,0 +1,11 @@
+[Unit]
+Description=AGENTE/OS — no pendrive, mostra a sessão gráfica de instalação (tty7)
+ConditionKernelCommandLine=boot=live
+After=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for i in $(seq 1 30); do pgrep -x Xorg >/dev/null && break; sleep 1; done; sleep 3; chvt 7'
+
+[Install]
+WantedBy=graphical.target

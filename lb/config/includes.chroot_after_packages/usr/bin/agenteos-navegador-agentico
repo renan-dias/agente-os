@@ -1,0 +1,7 @@
+#!/bin/sh
+# Navegador para web agêntica: Chromium com perfil próprio e CDP em 127.0.0.1:9222, controlado pelo Núcleo.
+curl -s -o /dev/null http://127.0.0.1:9222/json/version && exec chromium --user-data-dir="$HOME/.agenteos/navegador-agentico" "${1:-http://127.0.0.1:7700/navegador-agentico.html}"
+curl -s -H 'X-AgenteOS: 1' -H 'Content-Type: application/json' -d '{"agente":"navegador","tipo":"pronto","texto":"navegador agêntico aberto (CDP 9222)"}' http://127.0.0.1:7700/api/evento >/dev/null 2>&1
+exec chromium --user-data-dir="$HOME/.agenteos/navegador-agentico" --remote-debugging-port=9222 --remote-debugging-address=127.0.0.1 \
+  --remote-allow-origins=http://127.0.0.1:9222 --class=AgenteOS-NavegadorAgentico --no-first-run --no-default-browser-check \
+  --password-store=basic --force-dark-mode --disable-features=Translate ${AGENTEOS_CHROMIUM_FLAGS:-} "${1:-http://127.0.0.1:7700/navegador-agentico.html}" >/dev/null 2>&1

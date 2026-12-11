@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Rotinas
+Comment=Rotinas automáticas
+Exec=agenteos-central #/rotinas
+Icon=agenteos-rotinas
+Terminal=false
+Categories=Utility;
+StartupWMClass=AgenteOS-Central

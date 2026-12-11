@@ -1,0 +1,125 @@
+#!/usr/bin/python3
+"""AGENTE/OS: coleta estado do notebook para os widgets (saída chave=valor).
+Uso: agenteos-status [--tecnico]"""
+import sys, os, glob, json, subprocess, time, datetime, re, urllib.request
+sys.path.insert(0, "/usr/lib/agenteos")
+import agenteos_comum as A
+
+def sh(cmd, t=3):
+    try: return subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=t).stdout.strip()
+    except Exception: return ""
+
+out = {}
+c = A.ler()
+out["agente"] = c.get("nome", "Agente")
+out["ag_logo"] = A.logo_png(c.get("logo", "1-orbe"), 128)
+
+# bateria
+bats = glob.glob("/sys/class/power_supply/BAT*")
+if bats:
+    b = bats[0]
+    try:
+        out["bat_pct"] = open(b + "/capacity").read().strip()
+        stt = open(b + "/status").read().strip()
+        info = {"Charging": "CARREGANDO", "Discharging": "NA BATERIA", "Full": "CARREGADA", "Not charging": "NA TOMADA"}.get(stt, stt.upper())
+        up = sh("upower -i $(upower -e | grep -m1 BAT) | grep -E 'time to (empty|full)'")
+        m = re.search(r"time to (empty|full):\s+([\d.,]+)\s+(\w+)", up)
+        if m:
+            v = float(m.group(2).replace(",", ".")); un = m.group(3)
+            mins = int(v * 60) if un.startswith("hour") else int(v)
+            info = f"{mins // 60}H{mins % 60:02d} " + ("RESTANTES" if m.group(1) == "empty" else "P/ CARREGAR")
+        out["bat_info"] = info
+    except Exception: pass
+
+# rede
+wifi = sh("nmcli -t -f ACTIVE,SSID,SIGNAL dev wifi 2>/dev/null | grep '^yes' | head -1")
+if wifi:
+    _, ssid, sig = (wifi.split(":") + ["", ""])[:3]
+    out.update(net_on="1", net_nome=ssid or "Wi-Fi", net_info=f"SINAL {sig}%")
+else:
+    dev = sh("nmcli -t -f TYPE,STATE dev 2>/dev/null | grep ':connected' | head -1")
+    if dev:
+        out.update(net_on="1", net_nome="Cabo" if dev.startswith("ethernet") else dev.split(":")[0].capitalize(), net_info="CONECTADO")
+    else:
+        out.update(net_on="0", net_nome="Offline", net_info="SEM REDE")
+
+# som e brilho
+v = sh("pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null")
+m = re.search(r"(\d+)%", v); out["vol"] = m.group(1) if m else "0"
+out["mudo"] = "1" if "yes" in sh("pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null") else "0"
+bl = sh("brightnessctl -m -c backlight 2>/dev/null")
+if bl and "," in bl:
+    try: out["bri"] = bl.split(",")[3].rstrip("%")
+    except Exception: pass
+
+# agenda de hoje (calendário local do GNOME Agenda / Evolution Data Server)
+def agenda():
+    hoje = datetime.date.today(); ev = []
+    for ics in glob.glob(os.path.join(A.HOME, ".local/share/evolution/calendar/*/calendar.ics")):
+        try: txt = open(ics, encoding="utf-8", errors="ignore").read().replace("\r\n ", "").replace("\n ", "")
+        except Exception: continue
+        for blk in txt.split("BEGIN:VEVENT")[1:]:
+            s = re.search(r"^DTSTART[^:\n]*:(\d{8})(T(\d{2})(\d{2}))?", blk, re.M)
+            t = re.search(r"^SUMMARY[^:\n]*:(.*)$", blk, re.M)
+            if not s: continue
+            d = datetime.datetime.strptime(s.group(1), "%Y%m%d").date()
+            rr = re.search(r"^RRULE:.*FREQ=(DAILY|WEEKLY)", blk, re.M)
+            ok = d == hoje or (rr and d <= hoje and (rr.group(1) == "DAILY" or d.weekday() == hoje.weekday()))
+            if ok:
+                h = f"{s.group(3)}:{s.group(4)}" if s.group(2) else "DIA"
+                ev.append((h, (t.group(1) if t else "(sem título)").replace("\\,", ",").strip()))
+    try:
+        for e in json.load(open(os.path.join(A.HOME, ".agenteos/agenda.json"), encoding="utf-8")):
+            if e["inicio"][:10] == hoje.isoformat(): ev.append((e["inicio"][11:16], e["titulo"]))
+    except Exception: pass
+    ev.sort()
+    return ev
+ev = agenda(); out["ag_n"] = str(len(ev))
+agora = datetime.datetime.now().strftime("%H:%M")
+for i, (h, tt) in enumerate(ev[:4], 1):
+    out[f"ag{i}_h"] = h; out[f"ag{i}_t"] = tt
+    if "ag_prox" not in out and h != "DIA" and h >= agora: out["ag_prox"] = str(i)
+
+# clima (Open-Meteo, cache 30 min; gratuito para uso não comercial)
+WMO = {0: ("Céu limpo", "sun"), 1: ("Poucas nuvens", "sun"), 2: ("Parcialmente nublado", "cloud"), 3: ("Nublado", "cloud"),
+       45: ("Neblina", "cloud"), 48: ("Neblina", "cloud"), 51: ("Garoa", "cloud"), 61: ("Chuva fraca", "cloud"), 63: ("Chuva", "cloud"),
+       65: ("Chuva forte", "cloud"), 80: ("Pancadas", "cloud"), 95: ("Trovoadas", "cloud")}
+cache = os.path.join(A.HOME, ".cache/agenteos/clima.json"); cid = c.get("cidade", {})
+try:
+    if not os.path.exists(cache) or time.time() - os.path.getmtime(cache) > 1800:
+        url = (f"https://api.open-meteo.com/v1/forecast?latitude={cid.get('lat')}&longitude={cid.get('lon')}"
+               "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1")
+        data = urllib.request.urlopen(url, timeout=3).read()
+        os.makedirs(os.path.dirname(cache), exist_ok=True); open(cache, "wb").write(data)
+    j = json.load(open(cache))
+    code = j["current"]["weather_code"]; desc, ic = WMO.get(code, ("—", "cloud"))
+    out.update(cl_temp=str(round(j["current"]["temperature_2m"])), cl_desc=desc, cl_icone=ic,
+               cl_min=str(round(j["daily"]["temperature_2m_min"][0])), cl_max=str(round(j["daily"]["temperature_2m_max"][0])))
+except Exception: pass
+out["cl_cidade"] = cid.get("nome", "")
+
+# estado do agente / IA (agenteosd 0.2)
+try:
+    s = json.loads(urllib.request.urlopen("http://127.0.0.1:7700/api/estado", timeout=2).read())
+    m = s["llm"]["modelo"].replace(".gguf", "") if s["llm"]["modo"] == "local" else s["llm"]["nuvem"].get("provedor", "nuvem")
+    out["ia_estado"] = (m[:26] if s["llm"]["ok"] or s["llm"]["modo"] == "nuvem" else "carregando o modelo...") + (" · núcleo" if s["nucleo"]["ok"] else "")
+    out["ia_ativo"] = "1" if s["nucleo"]["ok"] else "0"
+except Exception:
+    out["ia_estado"] = "agenteosd parado"; out["ia_ativo"] = "0"
+voz = c.get("voz", "pt_BR-faber-medium")
+out["voz"] = voz.replace("pt_BR-", "").replace("-", " ") if A.voz_pronta(voz) else "espeak-ng (reserva)"
+
+if "--tecnico" in sys.argv:
+    out["ncpu"] = str(os.cpu_count() or 1)
+    temps = []
+    for z in glob.glob("/sys/class/thermal/thermal_zone*/temp") + glob.glob("/sys/class/hwmon/hwmon*/temp1_input"):
+        try: temps.append(int(open(z).read()) / 1000)
+        except Exception: pass
+    if temps: out["temp"] = str(round(max(temps)))
+    for g in glob.glob("/sys/class/drm/card*/device/gpu_busy_percent"):
+        try: out["gpu"] = open(g).read().strip(); break
+        except Exception: pass
+    r = sh("ip route show default | awk '{print $5; exit}'")
+    if r: out["iface"] = r
+
+for k, v in out.items(): print(f"{k}={v}")

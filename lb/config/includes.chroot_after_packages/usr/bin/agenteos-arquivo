@@ -1,0 +1,8 @@
+#!/bin/sh
+# AGENTE/OS 0.3 — ação do Finder (Thunar): pede ao Núcleo para resumir/explicar/revisar o arquivo. Uso: agenteos-arquivo <acao> <arquivo>
+A="${1:-resumir}"; F="$2"
+[ -f "$F" ] || { notify-send -a AGENTE/OS "Núcleo" "Escolha um arquivo de texto"; exit 1; }
+J=$(python3 -c 'import json,sys;print(json.dumps({"caminho":sys.argv[1],"acao":sys.argv[2]}))' "$F" "$A")
+curl -s -H 'X-AgenteOS: 1' -H 'Content-Type: application/json' -d "$J" http://127.0.0.1:7700/api/v3/arquivo >/dev/null \
+  && notify-send -a AGENTE/OS -i agenteos "Núcleo está lendo $(basename "$F")" "O resultado fica em $(basename "$F").$A.md" \
+  || notify-send -a AGENTE/OS "Núcleo" "agenteosd não respondeu"

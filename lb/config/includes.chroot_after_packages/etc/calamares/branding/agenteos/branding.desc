@@ -1,0 +1,36 @@
+---
+componentName:  agenteos
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1024px,680px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         "AGENTE/OS"
+    shortProductName:    "AGENTE/OS"
+    version:             "0.3 (Debian 13 trixie)"
+    shortVersion:        "0.3"
+    versionedName:       "AGENTE/OS 0.3"
+    shortVersionedName:  "AGENTE/OS 0.3"
+    bootloaderEntryName: "AGENTE/OS"
+    productUrl:          "https://www.debian.org/"
+    supportUrl:          "https://www.debian.org/support"
+    knownIssuesUrl:      "https://bugs.debian.org/"
+    releaseNotesUrl:     "https://www.debian.org/releases/trixie/"
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+   SidebarBackground:        "#000000"
+   SidebarText:              "#F5F5F5"
+   SidebarTextCurrent:       "#000000"
+   SidebarBackgroundCurrent: "#F5F5F5"

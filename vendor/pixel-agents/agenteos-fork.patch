@@ -1,0 +1,123 @@
+diff --git a/server/src/fileWatcher.ts b/server/src/fileWatcher.ts
+index 4f40948..0fb8808 100644
+--- a/server/src/fileWatcher.ts
++++ b/server/src/fileWatcher.ts
+@@ -25,6 +25,8 @@ import * as fs from 'fs';
+ import * as path from 'path';
+ import type * as vscode from 'vscode';
+ 
++import { directoryAt } from './directories.js';
++
+ const debug = process.env.PIXEL_AGENTS_DEBUG !== '0';
+ 
+ import type { HookProvider } from '../../core/src/provider.js';
+@@ -1083,8 +1085,10 @@ export function adoptExternalSessionFromHook(
+   } else {
+     // Hooks-only provider (OpenCode, Copilot): no transcript file, all state from hooks
+     const id = nextAgentIdRef.current++;
++    // AGENTE/OS: no modo standalone, a sessão só-hooks herda o nome e o personagem padrão do Directory do cwd
++    const userDir = cwd ? directoryAt(cwd, []) : undefined;
+     const directoryName =
+-      directoryNameResolver?.({ cwd }) ?? (cwd ? path.basename(cwd) : undefined);
++      directoryNameResolver?.({ cwd }) ?? userDir?.name ?? (cwd ? path.basename(cwd) : undefined);
+     const agent = createAgentState({
+       id,
+       sessionId,
+@@ -1096,7 +1100,7 @@ export function adoptExternalSessionFromHook(
+       lastDataAt: Date.now(),
+       directoryName,
+     });
+-    assignPaletteIfNeeded(agent, agents);
++    assignPaletteIfNeeded(agent, agents, { directory: userDir });
+     agents.set(id, agent);
+     persistAgents();
+     if (debug) {
+@@ -1516,6 +1520,8 @@ export function startStaleExternalAgentCheck(
+ 
+     for (const [id, agent] of agents) {
+       if (!agent.isExternal) continue;
++      // AGENTE/OS: sessões só-hooks não têm JSONL; sem isto eram removidas a cada 30 s
++      if (agent.hooksOnly) continue;
+ 
+       // Only despawn if the JSONL file has been deleted from disk.
+       // Inactive external agents stay alive so they can resume when
+diff --git a/server/src/providers/hook/claude/claude.ts b/server/src/providers/hook/claude/claude.ts
+index 48dc877..3243ad0 100644
+--- a/server/src/providers/hook/claude/claude.ts
++++ b/server/src/providers/hook/claude/claude.ts
+@@ -32,6 +32,9 @@ export function formatToolStatus(toolName: string, input?: unknown): string {
+   const inp = (input ?? {}) as Record<string, unknown>;
+   const base = (p: unknown) => (typeof p === 'string' ? path.basename(p) : '');
+   switch (toolName) {
++    // AGENTE/OS: eventos nativos dos agentes do sistema trazem o texto pronto (pt-BR)
++    case 'AgenteOS':
++      return typeof inp.status === 'string' && inp.status ? inp.status.slice(0, 80) : 'Trabalhando';
+     case 'Read':
+       return `Reading ${base(inp.file_path)}`;
+     case 'Edit':
+diff --git a/webview-ui/index.html b/webview-ui/index.html
+index 723178f..53fc505 100644
+--- a/webview-ui/index.html
++++ b/webview-ui/index.html
+@@ -26,7 +26,7 @@
+          and iOS probe those without a <link>, and the standalone server's SPA
+          fallback would otherwise answer the probe with index.html, leaving a
+          stale cached icon in place forever. Bump ?v= on every icon change. -->
+-    <title>Pixel Agents</title>
++    <title>Escritório · AGENTE/OS</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/webview-ui/src/App.tsx b/webview-ui/src/App.tsx
+index 3eb91a2..92e294a 100644
+--- a/webview-ui/src/App.tsx
++++ b/webview-ui/src/App.tsx
+@@ -717,7 +717,7 @@ function App() {
+ 
+       {officeReadOnly && (
+         <div className="absolute mobile-safe-top left-1/2 -translate-x-1/2 z-10 text-sm text-text-muted pointer-events-none select-none whitespace-nowrap">
+-          View only
++          AGENTE/OS · escritório (somente leitura)
+         </div>
+       )}
+ 
+diff --git a/webview-ui/src/office/components/ToolOverlay.tsx b/webview-ui/src/office/components/ToolOverlay.tsx
+index df2bc5c..ec8ba2a 100644
+--- a/webview-ui/src/office/components/ToolOverlay.tsx
++++ b/webview-ui/src/office/components/ToolOverlay.tsx
+@@ -32,7 +32,7 @@ import { CharacterState } from '../types.js';
+ // shows ONLY the checkmark (the label falls through to its normal idle text);
+ // going idle waiting on the user (Notification(idle_prompt)) additionally
+ // surfaces this label. Driven by Character.waitingAwaitingInput.
+-const WAITING_INPUT_ACTIVITY_TEXT = 'Waiting for input';
++const WAITING_INPUT_ACTIVITY_TEXT = 'Aguardando';
+ 
+ interface ToolOverlayProps {
+   officeState: OfficeState;
+@@ -55,7 +55,7 @@ function getActivityText(
+   bubbleType: 'permission' | 'waiting' | null,
+   waitingAwaitingInput: boolean,
+ ): string {
+-  if (bubbleType === 'permission') return 'Needs approval';
++  if (bubbleType === 'permission') return 'Pede aprovação';
+   // Only the idle case ("Waiting for input") gets a dedicated label. A finished
+   // turn (Stop, waitingAwaitingInput=false) falls through so the checkmark alone
+   // signals "done", same as the original behavior.
+@@ -66,7 +66,7 @@ function getActivityText(
+     // Find the latest non-done tool
+     const activeTool = [...tools].reverse().find((t) => !t.done);
+     if (activeTool) {
+-      if (activeTool.permissionWait) return 'Needs approval';
++      if (activeTool.permissionWait) return 'Pede aprovação';
+       return activeTool.status;
+     }
+     // All tools done but agent still active (mid-turn) — keep showing last tool status
+@@ -76,7 +76,7 @@ function getActivityText(
+     }
+   }
+ 
+-  return 'Idle';
++  return 'Ocioso';
+ }
+ 
+ /** A speech-bubble sprite blitted into a DOM canvas. Bubbles live in the DOM

@@ -1,0 +1,12 @@
+[net/launchpad/plank/docks/dock1]
+theme='AgenteOS'
+icon-size=44
+zoom-enabled=true
+zoom-percent=150
+hide-mode='none'
+position='bottom'
+alignment='center'
+items-alignment='center'
+lock-items=false
+show-dock-item=false
+dock-items=['agenteos-finder.dockitem', 'chromium.dockitem', 'agenteos-navegador-agentico.dockitem', 'agenteos-central.dockitem', 'agenteos-modelos.dockitem', 'agenteos-pixel.dockitem', 'agenteos-tarefas.dockitem', 'agenteos-agenda.dockitem', 'agenteos-rotinas.dockitem', 'agenteos-aprendizado.dockitem', 'xfce4-terminal.dockitem', 'agenteos-perfis.dockitem', 'agenteos-config.dockitem']

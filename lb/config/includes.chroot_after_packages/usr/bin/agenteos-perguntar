@@ -1,0 +1,9 @@
+#!/bin/sh
+# agenteos-perguntar [--agente] "pergunta"  — rápido (LLM) ou pelo Núcleo (--agente)
+MODO=rapido; [ "$1" = "--agente" ] && { MODO=agente; shift; }
+python3 - "$MODO" "$*" <<'PY'
+import sys, json, urllib.request
+d = json.dumps({"texto": sys.argv[2], "modo": sys.argv[1]}).encode()
+r = urllib.request.Request("http://127.0.0.1:7700/api/conversar", d, {"Content-Type": "application/json", "X-AgenteOS": "1"})
+j = json.loads(urllib.request.urlopen(r, timeout=900).read()); print(j.get("texto") or j.get("erro"))
+PY

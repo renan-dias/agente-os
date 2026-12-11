@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Configurações do Agente
+Comment=Nome, logo, voz, chacoalhar e sistema
+Exec=agenteos-central #/config
+Icon=agenteos-config
+Terminal=false
+Categories=Settings;
+StartupWMClass=AgenteOS-Central

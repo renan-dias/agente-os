@@ -1,0 +1,52 @@
+#!/usr/bin/python3
+"""AGENTE/OS — síntese de voz local (Piper).
+  agenteos-voz listar            vozes pt-BR disponíveis
+  agenteos-voz definir <id>      escolhe a voz (baixa se ainda não tiver)
+  agenteos-voz testar            fala uma frase de teste
+  agenteos-voz falar "texto"     fala o texto
+  agenteos-voz estado            mostra se o motor/voz estão prontos
+Sem Piper pronto, usa o espeak-ng como reserva."""
+import sys, os, subprocess, shutil, urllib.request, tempfile
+sys.path.insert(0, "/usr/lib/agenteos")
+import agenteos_comum as A
+
+def baixar_voz(vid):
+    cat = A.catalogo(); v = [x for x in cat["vozes"] if x["id"] == vid]
+    if not v: sys.exit(f"voz desconhecida: {vid} (veja: agenteos-voz listar)")
+    os.makedirs(A.VOZES_USER, exist_ok=True)
+    for ext in ("onnx", "onnx.json"):
+        dst = os.path.join(A.VOZES_USER, f"{vid}.{ext}")
+        if os.path.exists(dst): continue
+        url = f"{cat['vozes_base']}/{v[0]['caminho']}/{vid}.{ext}"
+        print(f"baixando {url}"); tmp = dst + ".part"
+        urllib.request.urlretrieve(url, tmp); os.replace(tmp, dst)
+
+def falar(texto):
+    c = A.ler(); voz = A.voz_arquivo(c.get("voz", ""))
+    if os.path.exists(A.PIPER_BIN) and voz:
+        wav = tempfile.mktemp(suffix=".wav")
+        subprocess.run([A.PIPER_BIN, "--model", voz, "--output_file", wav], input=texto.encode(), check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        player = shutil.which("pw-play") or shutil.which("paplay") or shutil.which("aplay")
+        subprocess.run([player, wav]); os.unlink(wav)
+    else:
+        subprocess.run(["espeak-ng", "-v", "pt-br", texto])
+
+cmd = sys.argv[1] if len(sys.argv) > 1 else "estado"
+c = A.ler()
+if cmd == "listar":
+    for v in A.catalogo()["vozes"]:
+        mark = "*" if v["id"] == c.get("voz") else " "
+        ok = "pronta" if A.voz_arquivo(v["id"]) else "não baixada"
+        print(f"{mark} {v['id']:<22} {v['nome']:<30} {ok}")
+elif cmd == "definir" and len(sys.argv) > 2:
+    vid = sys.argv[2]
+    if not A.voz_arquivo(vid): baixar_voz(vid)
+    A.salvar(voz=vid); print(f"voz definida: {vid}")
+elif cmd == "testar":
+    falar(f"Olá! Eu sou {c.get('nome', 'o seu agente')}, do AGENTE barra O S. Esta é a minha voz.")
+elif cmd == "falar":
+    falar(" ".join(sys.argv[2:]) or sys.stdin.read())
+else:
+    print("motor Piper:", "pronto" if os.path.exists(A.PIPER_BIN) else "ainda não baixado (serviço agenteos-voz-setup)")
+    print("voz atual:  ", c.get("voz"), "(pronta)" if A.voz_pronta(c.get("voz", "")) else "(não baixada)")

@@ -1,0 +1,45 @@
+#!/bin/sh
+# AGENTE/OS — ajuste fino LOCAL do modelo do agente com o seu uso (LoRA -> GGUF).
+#   agenteos-finetune plano      verifica requisitos e mostra o que será feito (não baixa nada)
+#   agenteos-finetune preparar   cria o ambiente (venv + PyTorch CPU/CUDA, transformers, peft, trl) ~3-6 GB
+#   agenteos-finetune treinar    treina com ~/.local/share/agenteos/memoria/*.jsonl e troca o modelo ativo
+# Os dados só existem se você ligar "memória" em agenteos-central (opt-in). Nada sai do computador.
+set -eu
+D="${XDG_DATA_HOME:-$HOME/.local/share}/agenteos"; FT="$D/finetune"; VENV="$FT/venv"
+PY="python3 -c"
+modelo=$($PY "import sys;sys.path.insert(0,'/usr/lib/agenteos');import agenteos_comum as A;print(A.ler().get('modelo') or '')")
+base=$($PY "import sys,json;sys.path.insert(0,'/usr/lib/agenteos');import agenteos_comum as A;m=A.ler().get('modelo') or '';m=m.replace('-ajustado','');print(([x['base_hf'] for x in A.catalogo()['modelos'] if x['id']==m] or [''])[0])")
+ex=$(cat "$D"/memoria/*.jsonl "$D"/dataset_extra.jsonl 2>/dev/null | wc -l)
+ram=$(awk '/MemTotal/{printf "%d", $2/1048576}' /proc/meminfo 2>/dev/null); ram=${ram:-0}
+gpu="nenhuma (treino em CPU, lento)"; command -v nvidia-smi >/dev/null 2>&1 && gpu="NVIDIA ($(nvidia-smi --query-gpu=name --format=csv,noheader | head -1))"
+case "${1:-plano}" in
+plano)
+  echo "== Ajuste fino local do agente =="
+  echo "modelo ativo : ${modelo:-nenhum (baixe com agenteos-baixar-agente)}"
+  echo "modelo base  : ${base:-?} (Hugging Face, baixado só no 'treinar')"
+  echo "exemplos     : $ex (mínimo 20)"
+  echo "RAM          : ${ram} GB   GPU: $gpu"
+  echo "passos       : 1) preparar venv  2) LoRA r=16 em $base  3) mesclar  4) converter p/ GGUF (convert_hf_to_gguf.py)"
+  echo "               5) quantizar Q4_K_M (llama-quantize)  6) ativar '${modelo}-ajustado' e reiniciar o agenteos-agentd"
+  [ "$ram" -lt 8 ] && echo "AVISO: menos de 8 GB de RAM — use o modelo 0.5B para treinar."
+  exit 0 ;;
+preparar)
+  mkdir -p "$FT"; python3 -m venv "$VENV"
+  if command -v nvidia-smi >/dev/null 2>&1; then "$VENV/bin/pip" install torch
+  else "$VENV/bin/pip" install torch --index-url https://download.pytorch.org/whl/cpu; fi
+  "$VENV/bin/pip" install "transformers>=4.46" "peft>=0.13" "trl>=0.12" datasets accelerate sentencepiece gguf protobuf
+  curl -fL -o "$FT/convert_hf_to_gguf.py" https://raw.githubusercontent.com/ggml-org/llama.cpp/master/convert_hf_to_gguf.py
+  echo "ambiente pronto em $FT" ;;
+treinar)
+  [ -x "$VENV/bin/python" ] || { echo "rode antes: agenteos-finetune preparar"; exit 1; }
+  [ -n "$base" ] || { echo "baixe um modelo do catálogo antes"; exit 1; }
+  mkdir -p "$FT/dados"; cp "$D"/memoria/*.jsonl "$D"/dataset_extra.jsonl "$FT/dados/" 2>/dev/null || true
+  "$VENV/bin/python" /usr/lib/agenteos/finetune/treinar_lora.py --base "$base" --dados "$FT/dados" --saida "$FT/mesclado"
+  "$VENV/bin/python" "$FT/convert_hf_to_gguf.py" "$FT/mesclado" --outtype f16 --outfile "$FT/ajustado-f16.gguf"
+  Q=$(find "$D/llama.cpp" -name llama-quantize -type f | head -1)
+  base_id=$(echo "$modelo" | sed 's/-ajustado$//')
+  "$Q" "$FT/ajustado-f16.gguf" "$D/modelos/${base_id}-ajustado.gguf" Q4_K_M
+  $PY "import sys;sys.path.insert(0,'/usr/lib/agenteos');import agenteos_comum as A;A.salvar(modelo='${base_id}-ajustado')"
+  systemctl --user restart agenteos-agentd.service; echo "modelo ajustado ativo: ${base_id}-ajustado" ;;
+*) sed -n '2,7p' "$0"; exit 2 ;;
+esac

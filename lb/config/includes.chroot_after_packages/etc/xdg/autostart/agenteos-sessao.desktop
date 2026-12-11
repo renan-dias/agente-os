@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=AGENTE/OS sessão
+Exec=/usr/lib/agenteos/sessao.sh
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-XFCE-Autostart-Override=true

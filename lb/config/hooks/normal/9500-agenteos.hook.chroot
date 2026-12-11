@@ -1,0 +1,63 @@
+#!/bin/sh
+# AGENTE/OS 0.3 — hook do chroot (live-build). Roda depois dos pacotes e dos includes.
+set -e
+echo "[agenteos] fontes e ícones"
+fc-cache -f >/dev/null 2>&1 || true
+gtk-update-icon-cache -f /usr/share/icons/AgenteOS-Dots >/dev/null 2>&1 || true
+
+echo "[agenteos] identidade (mantém ID=debian para compatibilidade)"
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="AGENTE\/OS 0.3 (Debian 13 trixie)"/' /usr/lib/os-release
+sed -i '/^AGENTEOS_VERSION=/d' /usr/lib/os-release; echo 'AGENTEOS_VERSION="0.3"' >> /usr/lib/os-release
+
+echo "[agenteos] pt-BR, ABNT2, America/Sao_Paulo"
+sed -i 's/^# *pt_BR.UTF-8 UTF-8/pt_BR.UTF-8 UTF-8/' /etc/locale.gen
+grep -q '^pt_BR.UTF-8 UTF-8' /etc/locale.gen || echo 'pt_BR.UTF-8 UTF-8' >> /etc/locale.gen
+locale-gen; update-locale LANG=pt_BR.UTF-8 || true
+printf 'XKBMODEL="abnt2"\nXKBLAYOUT="br"\nXKBVARIANT=""\nXKBOPTIONS=""\nBACKSPACE="guess"\n' > /etc/default/keyboard
+echo America/Sao_Paulo > /etc/timezone; ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
+
+echo "[agenteos] Plymouth"
+plymouth-set-default-theme agenteos || true
+
+echo "[agenteos] permissões"
+chmod 755 /usr/bin/agenteos-* /usr/bin/agente /usr/lib/agenteos/*.py /usr/lib/agenteos/*.sh /usr/lib/agenteos/widgets /usr/lib/agenteos/perfil-instalar /usr/lib/agenteos/montador-root /usr/lib/agenteos/verificar-instalador /usr/lib/agenteos/finetune 2>/dev/null || true
+chmod -R a+rX /opt/agenteos /usr/share/agenteos /usr/lib/agenteos
+
+echo "[agenteos] voz: Piper (piper1-gpl) num venv"
+if [ ! -x /opt/agenteos/py/bin/piper ]; then
+  python3 -m venv /opt/agenteos/py
+  /opt/agenteos/py/bin/pip install --no-cache-dir "piper-tts==1.8.0"
+fi
+/opt/agenteos/py/bin/piper --help >/dev/null
+
+echo "[agenteos] aprendiz no bash interativo"
+grep -q agenteos-aprendiz /etc/bash.bashrc || echo '[ -f /etc/profile.d/agenteos-aprendiz.sh ] && . /etc/profile.d/agenteos-aprendiz.sh' >> /etc/bash.bashrc
+
+echo "[agenteos] navegador padrão: Chromium (sem Firefox)"
+update-alternatives --set x-www-browser /usr/bin/chromium 2>/dev/null || true
+mkdir -p /etc/xdg/xfce4 && printf 'WebBrowser=chromium\nFileManager=thunar\nTerminalEmulator=xfce4-terminal\n' > /etc/xdg/xfce4/helpers.rc
+mkdir -p /etc/chromium/policies/managed
+cat > /etc/chromium/policies/managed/agenteos.json <<'J'
+{ "DefaultBrowserSettingEnabled": false, "PromotionalTabsEnabled": false, "MetricsReportingEnabled": false,
+  "BrowserSignin": 0, "ShowHomeButton": true, "HomepageLocation": "https://www.google.com.br", "ApplicationLocaleValue": "pt-BR" }
+J
+
+echo "[agenteos] dconf (Plank)"
+dconf update || true
+
+echo "[agenteos] serviços"
+systemctl enable NetworkManager.service cron.service || true
+systemctl enable agenteos-live.service agenteos-live-vt.service || true
+systemctl --global enable agenteosd.service || true
+systemctl disable agenteos-voz-setup.service 2>/dev/null || true
+
+echo "[agenteos] Calamares: branding + passo de separação"
+if [ -f /etc/calamares/settings.conf ]; then
+  sed -i 's/^branding:.*/branding: agenteos/' /etc/calamares/settings.conf
+  grep -q "^  - shellprocess" /etc/calamares/settings.conf || sed -i "s/^  - packages$/  - packages\n  - shellprocess/" /etc/calamares/settings.conf
+fi
+echo "[agenteos] ok"
+
+# v0.2: picom e widgets são iniciados pelo sessao.sh (compositor.sh escolhe o backend); evita processos duplicados
+rm -f /etc/xdg/autostart/picom.desktop /etc/xdg/autostart/agenteos-widgets.desktop
+

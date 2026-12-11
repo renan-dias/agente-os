@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tarefas
+Comment=Tarefas agendadas (cron) com interface
+Exec=agenteos-central #/tarefas
+Icon=agenteos-tarefas
+Terminal=false
+Categories=Utility;
+StartupWMClass=AgenteOS-Central

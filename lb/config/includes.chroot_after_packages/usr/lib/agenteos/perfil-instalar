@@ -1,0 +1,27 @@
+#!/bin/bash
+# AGENTE/OS 0.2 — instala um perfil de distribuição (roda como root via pkexec).
+set -u
+PERFIL="${1:-}"; DEF=/usr/share/agenteos/perfis.json
+[ -n "$PERFIL" ] || { echo "uso: perfil-instalar <graficos|ia|produtividade|gaming>"; exit 2; }
+jq -e --arg p "$PERFIL" '.perfis[] | select(.id==$p)' "$DEF" >/dev/null || { echo "perfil desconhecido: $PERFIL"; exit 2; }
+export DEBIAN_FRONTEND=noninteractive
+PKGS=$(jq -r --arg p "$PERFIL" '.perfis[] | select(.id==$p) | .pacotes[]' "$DEF")
+GPU=$(lspci 2>/dev/null | grep -Ei 'vga|3d|display' || true)
+if echo "$GPU" | grep -qi nvidia; then PKGS="$PKGS $(jq -r --arg p "$PERFIL" '.perfis[] | select(.id==$p) | .condicional.nvidia[]?' "$DEF")"; fi
+if echo "$GPU" | grep -Eqi 'amd|ati|radeon'; then PKGS="$PKGS $(jq -r --arg p "$PERFIL" '.perfis[] | select(.id==$p) | .condicional.amd[]?' "$DEF")"; fi
+echo "== AGENTE/OS: perfil $PERFIL"; echo "== GPU: ${GPU:-não detectada}"; echo "== pacotes: $PKGS"
+if [ "$PERFIL" = gaming ]; then echo "== habilitando i386"; dpkg --add-architecture i386; echo steam steam/question select "I AGREE" | debconf-set-selections; echo steam steam/license note '' | debconf-set-selections; fi
+apt-get update || { echo "!! apt-get update falhou (sem internet?)"; exit 10; }
+apt-get install -y --no-install-recommends $PKGS || { echo "!! instalação falhou"; exit 11; }
+case "$PERFIL" in
+  gaming)
+    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    for f in $(jq -r '.perfis[] | select(.id=="gaming") | .flatpak[]?' "$DEF"); do flatpak install -y --noninteractive flathub "$f" || echo "!! flatpak $f falhou"; done ;;
+  ia)
+    printf 'vm.swappiness=10\n' > /etc/sysctl.d/60-agenteos-ia.conf; sysctl -p /etc/sysctl.d/60-agenteos-ia.conf || true
+    mkdir -p /etc/systemd && printf '[zram0]\nzram-size = ram / 2\ncompression-algorithm = zstd\n' > /etc/systemd/zram-generator.conf ;;
+  graficos)
+    sed -i 's/^backend = .*/backend = "glx";/' /etc/xdg/picom.conf 2>/dev/null || true ;;
+esac
+mkdir -p /var/lib/agenteos; echo "$PERFIL $(date -Is)" >> /var/lib/agenteos/perfis-instalados
+echo "== perfil $PERFIL instalado"

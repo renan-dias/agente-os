@@ -1,0 +1,10 @@
+[Unit]
+Description=AGENTE/OS — fatia de recursos da IA (a gangorra ajusta os limites em tempo real)
+
+[Slice]
+# valores iniciais conservadores; o agenteos-gangorra muda com "systemctl --user set-property --runtime"
+CPUWeight=50
+CPUQuota=200%
+MemoryHigh=60%
+MemoryMax=75%
+IOWeight=50

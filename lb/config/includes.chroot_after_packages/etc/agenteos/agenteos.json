@@ -1,0 +1,9 @@
+{
+  "nome": "Agente",
+  "logo": "1-orbe",
+  "voz": "pt_BR-faber-medium",
+  "modelo": null,
+  "telemetria": false,
+  "cidade": {"nome": "Varginha", "lat": -21.55, "lon": -45.43},
+  "configurado": false
+}

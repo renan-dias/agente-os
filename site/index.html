@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGENTE/OS — Distribuição Linux para agentes de IA</title>
+<meta name="description" content="AGENTE/OS é uma distribuição Linux feita para agentes de IA: instalador separado, primeiro boot agêntico, time de agentes em um escritório, IA local que não trava o computador e widgets gerados por IA. v0.3, testada em VM.">
+<meta name="theme-color" content="#07070a">
+<link rel="canonical" href="https://agenteos-linux.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AGENTE/OS">
+<meta property="og:title" content="AGENTE/OS — um Linux que trabalha com você">
+<meta property="og:description" content="Distribuição Linux para agentes de IA: IA local e privada, time de agentes, widgets gerados por IA e uma gangorra que impede a IA de travar o seu computador. v0.3 em testes.">
+<meta property="og:url" content="https://agenteos-linux.vercel.app/">
+<meta property="og:image" content="https://agenteos-linux.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Área de trabalho do AGENTE/OS com widgets em pontos e dock">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@progidyoo">
+<meta name="twitter:title" content="AGENTE/OS — um Linux que trabalha com você">
+<meta name="twitter:description" content="Distribuição Linux para agentes de IA. v0.3 em testes, código aberto no GitHub.">
+<meta name="twitter:image" content="https://agenteos-linux.vercel.app/img/og.jpg">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/doto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AGENTE/OS","applicationCategory":"OperatingSystem","operatingSystem":"Linux (Debian 13)","softwareVersion":"0.3","inLanguage":"pt-BR","description":"Distribuição Linux focada em agentes de IA e otimização de recursos.","author":{"@type":"Person","name":"Renan Barbono","url":"https://github.com/renan-dias"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#topo" aria-label="AGENTE/OS — início">
+      <svg class="brand__logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><circle cx="32" cy="12" r="3"/><circle cx="43.3" cy="15.1" r="3"/><circle cx="51" cy="24" r="3"/><circle cx="52" cy="36" r="3"/><circle cx="46" cy="46.4" r="3"/><circle cx="35.6" cy="52" r="3"/><circle cx="24.4" cy="52" r="3"/><circle cx="14" cy="46.4" r="3"/><circle cx="12" cy="36" r="3"/><circle cx="13" cy="24" r="3"/><circle cx="20.7" cy="15.1" r="3"/><circle cx="32" cy="32" r="7"/></g><circle cx="32" cy="32" r="3" fill="#07070a"/><circle cx="50" cy="13" r="4.5" fill="#ff3b2f"/></svg>
+      <span>AGENTE<i>/</i>OS</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#o-que-e">O projeto</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#status">Status</a>
+      <a href="#download">Download</a>
+      <a href="#apoiar">Apoiar</a>
+      <a class="btn btn--sm btn--line" data-repo href="https://github.com/renan-dias/agente-os" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="pulse"></span> v0.3 · testada em VM · código aberto no GitHub</p>
+      <h1 class="display">Um Linux<br>que trabalha<br><em>com você.</em></h1>
+      <p class="lead">AGENTE/OS é uma distribuição Linux feita para <strong>agentes de IA</strong>: um time de agentes dentro do sistema, modelos locais e privados, widgets criados por IA e uma gangorra, baseada em cgroups do kernel, que impede a IA de travar o seu computador.</p>
+      <div class="cta">
+        <a class="btn btn--primary" href="#download"><span class="btn__dot"></span> Download em breve</a>
+        <a class="btn btn--line" href="#como-funciona">Ver como funciona</a>
+        <a class="btn btn--ghost" data-repo href="https://github.com/renan-dias/agente-os" target="_blank" rel="noopener">Seguir no GitHub →</a>
+      </div>
+      <ul class="chips" aria-label="Base técnica">
+        <li>Debian 13</li><li>XFCE 4.20</li><li>Calamares</li><li>llama.cpp</li><li>cgroups v2</li>
+      </ul>
+    </div>
+    <figure class="hero__shot">
+      <div class="window" data-tilt>
+        <div class="window__bar"><i></i><i></i><i></i><span>Área de trabalho · AGENTE/OS 0.3</span></div>
+        <button class="zoom" data-zoom="/img/desktop.webp" data-cap="Área de trabalho do AGENTE/OS 0.3 na VM de teste: widgets em matriz de pontos, agente ADA e dock." aria-label="Ampliar captura">
+          <img src="/img/desktop.webp" width="1280" height="800" alt="Área de trabalho do AGENTE/OS 0.3 com widgets de relógio, bateria, rede, agenda, clima, agente e dock inferior" fetchpriority="high">
+        </button>
+      </div>
+      <figcaption>Captura real, tirada na VM de teste da v0.3.</figcaption>
+    </figure>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker__track">
+    <span>AGENTES LOCAIS</span><span>PRIVADO POR PADRÃO</span><span>GANGORRA DE DESEMPENHO</span><span>WIDGETS GERADOS POR IA</span><span>ESCRITÓRIO DE AGENTES</span><span>INSTALADOR QUE SE REMOVE</span><span>PRIMEIRO BOOT AGÊNTICO</span>
+    <span>AGENTES LOCAIS</span><span>PRIVADO POR PADRÃO</span><span>GANGORRA DE DESEMPENHO</span><span>WIDGETS GERADOS POR IA</span><span>ESCRITÓRIO DE AGENTES</span><span>INSTALADOR QUE SE REMOVE</span><span>PRIMEIRO BOOT AGÊNTICO</span>
+  </div></div>
+</section>
+
+<!-- O QUE É -->
+<section class="sec" id="o-que-e">
+  <div class="wrap">
+    <p class="kicker">01 · O projeto</p>
+    <h2 class="h2">Um sistema operacional pensado para <em>conviver</em> com IA.</h2>
+    <div class="two">
+      <div class="prose reveal">
+        <p>Hoje, usar IA no Linux costuma significar instalar várias ferramentas soltas, configurar tudo à mão e torcer para o modelo não consumir a máquina inteira. O AGENTE/OS parte de outra ideia: <strong>o sistema operacional é o lugar onde os agentes moram</strong>.</p>
+        <p>Você instala o Linux com um instalador comum, reinicia e, no primeiro boot, conversa com o sistema sobre o que faz. Ele monta o time de agentes, instala as ferramentas do seu perfil e deixa tudo pronto no boot seguinte.</p>
+        <p>O projeto é pesquisa aplicada, de código aberto e também pedagógico: cada módulo pode virar projeto integrador para turmas de cursos técnicos.</p>
+      </div>
+      <div class="problems reveal">
+        <article>
+          <b>01</b><h3>IA que toma a máquina</h3>
+          <p>Rodar um modelo local costuma deixar o computador lento. Aqui a IA roda presa em uma fatia do sistema, com reserva garantida para você.</p>
+        </article>
+        <article>
+          <b>02</b><h3>Configuração manual</h3>
+          <p>Escolher modelo, editor, runtimes e agentes dá trabalho. O primeiro boot pergunta o seu perfil e monta o ambiente.</p>
+        </article>
+        <article>
+          <b>03</b><h3>IA fora do sistema</h3>
+          <p>Chatbot em aba de navegador não vê seus arquivos nem sua tela. Os agentes do AGENTE/OS aparecem no gerenciador de arquivos, no gerenciador de tarefas e na área de trabalho.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="seesaw reveal" id="seesaw" aria-labelledby="seesaw-t">
+      <div class="seesaw__txt">
+        <p class="kicker kicker--red">Simulação · a gangorra em miniatura</p>
+        <h3 id="seesaw-t">Quanto mais você usa, menos a IA toma.</h3>
+        <p>Arraste o controle para simular o seu uso do computador. No sistema real, a gangorra ajusta limites de CPU e memória da fatia de IA via cgroups v2 e sempre reserva uma parte para você. Esta animação é só uma ilustração do conceito, não é a medição real.</p>
+        <label class="range"><span>Seu uso do computador <b id="ss-val">35%</b></span>
+          <input type="range" id="ss-in" min="0" max="100" value="35" aria-label="Seu uso do computador em porcentagem"></label>
+      </div>
+      <div class="seesaw__viz" aria-hidden="true">
+        <div class="beam" id="ss-beam"><span class="tag tag--you">VOCÊ</span><span class="tag tag--ia">IA</span></div>
+        <div class="pivot"></div>
+        <div class="meters"><div><small>VOCÊ</small><strong id="ss-you">35%</strong></div><div class="red"><small>IA PODE USAR</small><strong id="ss-ia">65%</strong></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="sec sec--alt" id="recursos">
+  <div class="wrap">
+    <p class="kicker">02 · Recursos</p>
+    <h2 class="h2">O que já existe na <em>v0.3</em>.</h2>
+    <p class="sub">Tudo abaixo foi construído e visto funcionando na máquina virtual de teste. As capturas são reais. Onde há limitação, ela está escrita ao lado.</p>
+
+    <article class="feat reveal">
+      <div class="feat__txt">
+        <span class="badge badge--ok">Testado na VM</span>
+        <h3>Instalador separado, primeiro boot agêntico</h3>
+        <p>O Linux é instalado pelo Calamares. Quando a instalação termina, o instalador é removido do sistema (a verificação automática confirmou que nada ficou para trás). No primeiro boot, uma configuração em passos pergunta quem é você, <strong>onde o agente pensa</strong> (modelo local, um maior baixado em segundo plano, ou nuvem com chave de API) e qual time de agentes você quer.</p>
+        <p>Com o perfil <strong>Programador</strong>, o sistema perguntou a stack e o <em>montador</em> instalou editor, git, Node e Python, baixou o modelo de código, criou o time e gerou os widgets. Durante a montagem, a tela fica travada em "Estamos trabalhando".</p>
+        <p class="note">Perfil "Hacking ético" existe na tela de escolha, mas ainda não foi testado.</p>
+      </div>
+      <div class="feat__vis">
+        <div class="tabs" role="tablist" aria-label="Capturas do primeiro boot">
+          <button role="tab" aria-selected="true" data-tab="0">Cérebro</button>
+          <button role="tab" aria-selected="false" data-tab="1">Time</button>
+          <button role="tab" aria-selected="false" data-tab="2">Montando</button>
+        </div>
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Primeiro boot · configuração agêntica</span></div>
+          <div class="tabpanes">
+            <button class="zoom pane is-on" data-zoom="/img/oobe-cerebro.webp" data-cap="Primeiro boot, etapa 3: onde o agente pensa — local, maior ou nuvem."><img src="/img/oobe-cerebro.webp" width="1280" height="800" loading="lazy" alt="Etapa do primeiro boot: Onde o agente pensa? Local, Maior ou Nuvem"></button>
+            <button class="zoom pane" data-zoom="/img/oobe-time.webp" data-cap="Primeiro boot, etapa 8: escolha do time de agentes."><img src="/img/oobe-time.webp" width="1280" height="800" loading="lazy" alt="Etapa do primeiro boot: Que time de agentes você quer? Programador ou Hacking ético"></button>
+            <button class="zoom pane" data-zoom="/img/oobe-trava.webp" data-cap="Tela bloqueada durante a montagem do sistema."><img src="/img/oobe-trava.webp" width="1280" height="800" loading="lazy" alt="Tela 'Estamos trabalhando' com a lista de etapas da montagem"></button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feat feat--rev reveal">
+      <div class="feat__txt">
+        <span class="badge badge--ok">Testado na VM</span>
+        <h3>O Escritório: seu time de agentes à vista</h3>
+        <p>O gerenciador de tarefas foi reinventado. Ao lado de CPU, memória, IA e gangorra, ele mostra um <strong>escritório em pixel art</strong> onde cada agente tem sua mesa: <em>Arquiteto, Back-end, Front-end, Núcleo e Escritor</em>. É um fork do Pixel Agents (MIT), adaptado para o sistema e traduzido para pt-BR, com estados ligados aos eventos dos agentes.</p>
+        <p class="note">Na ISO testada, os avatares apareciam como "Ocioso" porque a página recarregava. A correção já está na ISO final, mas ainda não foi revalidada na VM. A segunda imagem mostra o escritório com atividade, em teste no computador de desenvolvimento.</p>
+      </div>
+      <div class="feat__vis">
+        <div class="tabs" role="tablist" aria-label="Capturas do escritório">
+          <button role="tab" aria-selected="true" data-tab="0">No gerenciador</button>
+          <button role="tab" aria-selected="false" data-tab="1">Com atividade</button>
+        </div>
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Gerenciador de tarefas · Escritório</span></div>
+          <div class="tabpanes">
+            <button class="zoom pane is-on" data-zoom="/img/escritorio.webp" data-cap="Gerenciador de tarefas com o Escritório (fork do Pixel Agents) na VM de teste."><img src="/img/escritorio.webp" width="1280" height="800" loading="lazy" alt="Gerenciador de tarefas do AGENTE/OS com gráficos de CPU e memória, gangorra, escritório pixel art e lista de processos"></button>
+            <button class="zoom pane" data-zoom="/img/escritorio-time.webp" data-cap="Escritório em pt-BR com Front-end, Back-end e Arquiteto trabalhando (teste no computador de desenvolvimento)."><img src="/img/escritorio-time.webp" width="1280" height="720" loading="lazy" alt="Escritório em pixel art com agentes Front-end, Back-end, Arquiteto e Sentinela em atividade"></button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feat reveal">
+      <div class="feat__txt">
+        <span class="badge badge--ok">Testado na VM</span>
+        <h3>Gangorra de desempenho</h3>
+        <p>A IA roda dentro de uma fatia própria do systemd (<code>agenteos-ia.slice</code>) com limites de CPU, memória e E/S via <strong>cgroups v2</strong>. Quanto mais você usa o computador, menos a IA pode usar. Você sempre fica com pelo menos 25% da CPU e 1,6 GB de RAM (ajustável).</p>
+        <p>Na VM, a gangorra aplicou <code>CPUQuota=275%</code>, <code>MemoryHigh=2,9G</code>, <code>MemoryMax=6,7G</code> e <code>IOWeight=80</code>, e a página mostra o uso de cada lado em tempo real.</p>
+        <p class="note">A VM não tinha GPU dedicada: o balanceamento de camadas na GPU ainda não foi exercitado.</p>
+      </div>
+      <div class="feat__vis">
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Gangorra de desempenho</span></div>
+          <button class="zoom" data-zoom="/img/gangorra.webp" data-cap="Página da gangorra com limites de cgroups aplicados e histórico de uso."><img src="/img/gangorra.webp" width="1280" height="800" loading="lazy" alt="Página Gangorra de desempenho com gangorra animada, limites de cgroups e gráfico de CPU"></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="feat feat--rev reveal">
+      <div class="feat__txt">
+        <span class="badge badge--ok">Testado na VM</span>
+        <h3>Widgets criados por IA</h3>
+        <p>Você descreve o que quer ("um gráfico da memória RAM") e um modelo de código local, o Qwen2.5-Coder, transforma o pedido em uma <strong>especificação JSON validada</strong>. Nunca em código executável. Um motor de widgets desenha o resultado na área de trabalho, no estilo do sistema.</p>
+        <p>No primeiro boot, três widgets foram gerados sozinhos. Ao vivo na Central, um widget saiu em cerca de 15 segundos. Nos testes, o modelo de 1,5B acertou 5 de 5 pedidos; o de 0,5B errou 4 de 5, por isso o 1,5B é o padrão (precisa de pelo menos 5,5 GB de RAM).</p>
+      </div>
+      <div class="feat__vis">
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Widgets da IA</span></div>
+          <button class="zoom" data-zoom="/img/widgets.webp" data-cap="Central do Agente: página Widgets da IA com pedido em linguagem natural e widgets gerados."><img src="/img/widgets.webp" width="1280" height="800" loading="lazy" alt="Página Widgets da IA com campo de pedido, sugestões e widgets já gerados"></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="feat reveal">
+      <div class="feat__txt">
+        <span class="badge badge--ok">Testado na VM</span>
+        <h3>O agente dentro do gerenciador de arquivos</h3>
+        <p>No Thunar há um menu <strong>Núcleo</strong>: clique com o botão direito em um arquivo, peça para explicar ou resumir, e o Núcleo escreve o resultado ao lado (<code>sobre.txt.explicar.md</code>), avisa por notificação e aparece com um avatar sobre a janela. Também funciona pela linha de comando.</p>
+      </div>
+      <div class="feat__vis">
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Documentos · Thunar</span></div>
+          <button class="zoom" data-zoom="/img/finder.webp" data-cap="Núcleo explicando um arquivo a partir do gerenciador de arquivos, com avatar sobre a janela."><img src="/img/finder.webp" width="1280" height="800" loading="lazy" alt="Gerenciador de arquivos com arquivo explicado pelo Núcleo, avatar vermelho e notificações"></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="feat feat--rev reveal">
+      <div class="feat__txt">
+        <span class="badge badge--ok">Testado na VM</span>
+        <h3>Modo de nós: texto como esqueleto</h3>
+        <p>Cada comando e cada passo de um agente vira um <strong>nó</strong> na tela, em colunas por agente, ao vivo. Texto por baixo, visual por cima: você vê o que o montador, o escritor, os widgets e a gangorra estão fazendo, em ordem.</p>
+      </div>
+      <div class="feat__vis">
+        <div class="window"><div class="window__bar"><i></i><i></i><i></i><span>Modo de nós</span></div>
+          <button class="zoom" data-zoom="/img/nos.webp" data-cap="Modo de nós durante a montagem do sistema."><img src="/img/nos.webp" width="1280" height="800" loading="lazy" alt="Modo de nós com cartões em colunas por agente: Montador, Escritor, Widgets, Gangorra e Front-end"></button>
+        </div>
+      </div>
+    </article>
+
+    <div class="more reveal">
+      <h3>E também, vindo da v0.1 e v0.2</h3>
+      <div class="more__grid">
+        <div><b>Cérebro local ou nuvem</b><p>Modelo Qwen2.5 local incluso na ISO; modelos maiores baixados à parte; opções de nuvem (OpenAI, Anthropic, Gemini, OpenRouter) com a sua chave de API.</p></div>
+        <div><b>Núcleo, o agente central</b><p>Um fork do OpenClaw que orquestra os agentes. O modo agente completo pede modelos de pelo menos 4B.</p></div>
+        <div><b>Voz</b><p>Fala e escuta locais com Piper e whisper.cpp, testados no computador de desenvolvimento.</p></div>
+        <div><b>Barra do "chacoalhar"</b><p>Chacoalhe o mouse e uma barra abre para perguntar ao LLM local ou recortar a tela com OCR (testada na VM da v0.2).</p></div>
+        <div><b>Navegador agêntico</b><p>Um agente controlou o Chromium por CDP e abriu uma página, em teste no computador de desenvolvimento.</p></div>
+        <div><b>Visual próprio</b><p>Monocromático com vermelho só como acento, fonte de pontos, GRUB e tela de boot temáticos. Inspirado no Nothing OS, sem usar fontes proprietárias.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec" id="como-funciona">
+  <div class="wrap">
+    <p class="kicker">03 · Como funciona</p>
+    <h2 class="h2">Da ISO ao sistema pronto, em <em>seis passos</em>.</h2>
+    <ol class="steps reveal">
+      <li><b>01</b><h3>Boot live</h3><p>Inicie pelo pendrive ou VM. O Calamares abre sozinho.</p></li>
+      <li><b>02</b><h3>Instalação</h3><p>Instalador comum e separado: idioma, partições, usuário.</p></li>
+      <li><b>03</b><h3>Instalador sai</h3><p>Ao terminar, tudo do modo live e do Calamares é removido.</p></li>
+      <li><b>04</b><h3>Primeiro boot</h3><p>Você descreve seu perfil e escolhe onde o agente pensa.</p></li>
+      <li><b>05</b><h3>Montagem</h3><p>A tela trava em "Estamos trabalhando" enquanto o time instala tudo.</p></li>
+      <li><b>06</b><h3>Pronto</h3><p>No boot seguinte: widgets, time de agentes e gangorra ativos.</p></li>
+    </ol>
+
+    <div class="arch reveal" aria-label="Diagrama da arquitetura em camadas">
+      <div class="arch__layer arch__layer--top">
+        <h4>Interface</h4>
+        <div class="nodes"><span>Área de trabalho XFCE</span><span>Widgets em pontos</span><span>Central do Agente (web local)</span><span>Escritório</span><span>Menu Núcleo no Thunar</span><span>Barra do chacoalhar</span></div>
+      </div>
+      <div class="arch__arrow" aria-hidden="true">↕</div>
+      <div class="arch__layer">
+        <h4>Serviços do AGENTE/OS</h4>
+        <div class="nodes"><span class="hl">agenteosd · API local</span><span class="hl">Núcleo · fork do OpenClaw</span><span>Agentes: Arquiteto, Back-end, Front-end, Escritor</span><span>Montador (polkit)</span><span>Motor de widgets</span></div>
+      </div>
+      <div class="arch__arrow" aria-hidden="true">↕</div>
+      <div class="arch__layer">
+        <h4>Modelos</h4>
+        <div class="nodes"><span>llama.cpp (local)</span><span>Qwen2.5 · conversa</span><span>Qwen2.5-Coder · widgets</span><span class="dim">Nuvem opcional (chave de API)</span></div>
+      </div>
+      <div class="arch__arrow" aria-hidden="true">↕</div>
+      <div class="arch__layer arch__layer--base">
+        <h4>Base e kernel</h4>
+        <div class="nodes"><span>Debian 13</span><span>systemd</span><span class="hl red">cgroups v2 · agenteos-ia.slice</span><span class="hl red">Gangorra (daemon)</span><span>polkit</span></div>
+      </div>
+    </div>
+    <p class="fine reveal">A IA não roda dentro do kernel. O kernel oferece os mecanismos (isolamento, limites, prioridades) e a inferência acontece no espaço de usuário, dentro da fatia reservada. Se a IA falhar, o sistema continua utilizável como um Linux comum.</p>
+  </div>
+</section>
+
+<!-- STATUS / ROADMAP -->
+<section class="sec sec--alt" id="status">
+  <div class="wrap">
+    <p class="kicker">04 · Status e roadmap</p>
+    <h2 class="h2">Honestidade primeiro: <em>o que está feito</em> e o que falta.</h2>
+    <div class="statusbar reveal">
+      <div><small>VERSÃO</small><strong>0.3</strong></div>
+      <div><small>AMBIENTE DE TESTE</small><strong>VM (QEMU)</strong></div>
+      <div><small>HARDWARE REAL</small><strong class="warn">Ainda não testado</strong></div>
+      <div><small>ISO</small><strong>2,6 GB · 27 partes</strong></div>
+    </div>
+
+    <div class="roadmap reveal">
+      <div class="col">
+        <h3><span class="dot dot--ok"></span> Feito</h3>
+        <ul>
+          <li><b>v0.1</b> ISO live e instalável (Debian 13, XFCE), visual próprio, Calamares com identidade, daemon de IA e modelos baixáveis.</li>
+          <li><b>v0.2</b> Núcleo (fork do OpenClaw), Central de dashboards, configuração inicial, voz, barra do chacoalhar e navegador agêntico. Instalação completa testada em VM.</li>
+          <li><b>v0.3</b> Instalador removido após instalar, primeiro boot agêntico com montador, gangorra com cgroups v2, widgets por IA, Escritório (fork do Pixel Agents), modo de nós e Núcleo no gerenciador de arquivos.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="dot dot--warn"></span> Pendente na v0.3</h3>
+        <ul>
+          <li>Refazer a instalação completa com a ISO final. As correções estão dentro da imagem, mas o teste ponta a ponta usou a build anterior.</li>
+          <li>Testar o perfil <b>Hacking ético</b>.</li>
+          <li>Revalidar na VM o estado dos agentes no Escritório (avatares "Ocioso").</li>
+          <li>Testar em <b>hardware real</b>: Wi-Fi, GPU, som e microfone, além dos perfis Gráficos, IA e Gaming.</li>
+          <li>Modo agente confiável: modelos de 0,5B a 1,5B só conversam e escrevem; chamar ferramentas pede 4B ou mais.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="dot dot--plan"></span> Planejado</h3>
+        <p class="fine">Do projeto de pesquisa. Prazos são estimativas, não promessas.</p>
+        <ul>
+          <li>Ferramentas por nível de permissão, com prévia, confirmação e snapshot antes de ações destrutivas.</li>
+          <li>Aprendizado local opt-in: memória do usuário, RAG e LoRA incremental com portão de avaliação.</li>
+          <li>Dual boot com Windows 11 (Secure Boot e BitLocker) e tema de boot.</li>
+          <li>Escalonamento experimental com sched_ext.</li>
+          <li>Piloto no laboratório de uma escola, com relatório de pesquisa.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="sec" id="download">
+  <div class="wrap">
+    <p class="kicker">05 · Download e teste</p>
+    <h2 class="h2">Experimente em uma <em>máquina virtual</em>.</h2>
+    <div class="dl reveal">
+      <div class="dl__main">
+        <span class="badge badge--wait">Link em breve</span>
+        <h3>AGENTE/OS 0.3 · amd64</h3>
+        <p>A ISO tem 2,6 GB e é distribuída em <strong>27 partes de 95 MB</strong> pelo Google Drive. O link público de download será publicado aqui quando estiver pronto.</p>
+        <div class="dl__btns">
+          <a class="btn btn--primary is-disabled" id="dl-btn" href="#download" aria-disabled="true"><span class="btn__dot"></span><span id="dl-label">Download em breve</span></a>
+          <a class="btn btn--line" data-repo href="https://github.com/renan-dias/agente-os" target="_blank" rel="noopener">Acompanhar no GitHub →</a>
+        </div>
+        <div class="hash"><small>SHA-256 da ISO final (para conferir depois de juntar as partes)</small><code id="sha">6e3bb4199567ec801138dc62c24d2589dcdacda184cf06a0b3c5a712ab3f993f</code><button class="copy" data-copy-from="sha">Copiar</button></div>
+      </div>
+      <div class="dl__side">
+        <h4>Como vai ser</h4>
+        <ol>
+          <li>Baixe todas as partes (<code>part00</code> a <code>part26</code>) na mesma pasta.</li>
+          <li>Junte: <code>cat agenteos-v0.3-amd64.iso.part* &gt; agenteos-v0.3-amd64.iso</code> (no Windows, use <code>copy /b</code>).</li>
+          <li>Confira com <code>sha256sum</code>.</li>
+          <li>Grave em um pendrive (Etcher ou Ventoy) ou abra em uma VM.</li>
+        </ol>
+        <h4>Recomendado para a VM</h4>
+        <p>8 GB de RAM, 4 CPUs, 40 GB de disco e internet no primeiro boot (o modelo de código é baixado lá; com menos de 5,5 GB de RAM, o sistema usa o modelo de 0,5B). Evite instalar em hardware real por enquanto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APOIAR -->
+<section class="sec sec--alt" id="apoiar">
+  <div class="wrap">
+    <p class="kicker">06 · Como apoiar</p>
+    <h2 class="h2">Todo projeto aberto precisa de <em>gente</em>. E de você.</h2>
+    <p class="sub">Dá para ajudar de graça, em poucos minutos, de várias formas. A doação é opcional.</p>
+    <div class="support">
+      <a class="card reveal" data-repo href="https://github.com/renan-dias/agente-os" target="_blank" rel="noopener">
+        <span class="ico">★</span><h3>Dê uma estrela e siga</h3><p>Uma estrela no repositório e um follow em <b>renan-dias</b> ajudam o projeto a ser encontrado.</p><span class="go">github.com/renan-dias/agente-os →</span>
+      </a>
+      <a class="card reveal" data-repo-issues href="https://github.com/renan-dias/agente-os/issues" target="_blank" rel="noopener">
+        <span class="ico">⚑</span><h3>Teste a ISO e reporte bugs</h3><p>Rode em uma VM, tente o primeiro boot e abra uma issue com o que travou, quebrou ou confundiu.</p><span class="go">Abrir uma issue →</span>
+      </a>
+      <a class="card reveal" data-repo-contrib href="https://github.com/renan-dias/agente-os" target="_blank" rel="noopener">
+        <span class="ico">{ }</span><h3>Contribua</h3><p>Código, traduções e documentação. Há espaço para quem escreve Python, JS, shell, ou só quer revisar textos.</p><span class="go">Ver como contribuir →</span>
+      </a>
+      <a class="card reveal" id="share-x" href="https://x.com/progidyoo" target="_blank" rel="noopener">
+        <span class="ico">↗</span><h3>Divulgue</h3><p>Conte para quem curte Linux, IA ou ensino de tecnologia. Um post faz diferença.</p><span class="go">Compartilhar no X →</span>
+      </a>
+      <a class="card reveal" href="https://x.com/progidyoo" target="_blank" rel="noopener">
+        <span class="ico">@</span><h3>Siga no X</h3><p>Atualizações do desenvolvimento, bastidores e avisos de lançamento, em <b>@progidyoo</b>.</p><span class="go">@progidyoo →</span>
+      </a>
+      <div class="card card--donate reveal" id="donate">
+        <span class="ico">♥</span><h3>Doe, se quiser</h3>
+        <p id="donate-txt">A doação ajuda a manter o desenvolvimento e os testes. Em breve, aqui.</p>
+        <div id="donate-body"><span class="badge badge--wait">Em breve</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOR -->
+<section class="sec" id="autor">
+  <div class="wrap">
+    <p class="kicker">07 · Sobre o autor</p>
+    <div class="author reveal">
+      <div class="author__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="currentColor"><circle cx="32" cy="12" r="3"/><circle cx="43.3" cy="15.1" r="3"/><circle cx="51" cy="24" r="3"/><circle cx="52" cy="36" r="3"/><circle cx="46" cy="46.4" r="3"/><circle cx="35.6" cy="52" r="3"/><circle cx="24.4" cy="52" r="3"/><circle cx="14" cy="46.4" r="3"/><circle cx="12" cy="36" r="3"/><circle cx="13" cy="24" r="3"/><circle cx="20.7" cy="15.1" r="3"/><circle cx="32" cy="32" r="7"/></g><circle cx="32" cy="32" r="3" fill="#0e0e12"/><circle cx="50" cy="13" r="4.5" fill="#ff3b2f"/></svg></div>
+      <div>
+        <h2 class="h2 h2--sm">Renan Barbono</h2>
+        <p class="role">Professor de Desenvolvimento de Sistemas · Varginha, MG</p>
+        <p>Sou professor de cursos técnicos em uma escola estadual de Varginha e crio o AGENTE/OS como projeto de pesquisa e de ensino: um sistema operacional em que agentes de IA locais ajudam o usuário, com cada módulo pensado para virar projeto integrador para as turmas. Se você quer ajudar, testar ou usar o projeto em sala de aula, fale comigo.</p>
+        <div class="links">
+          <a class="btn btn--line" href="https://github.com/renan-dias" target="_blank" rel="noopener">GitHub · renan-dias</a>
+          <a class="btn btn--line" href="https://x.com/progidyoo" target="_blank" rel="noopener">X · @progidyoo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <a class="brand" href="#topo"><svg class="brand__logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><circle cx="32" cy="12" r="3"/><circle cx="43.3" cy="15.1" r="3"/><circle cx="51" cy="24" r="3"/><circle cx="52" cy="36" r="3"/><circle cx="46" cy="46.4" r="3"/><circle cx="35.6" cy="52" r="3"/><circle cx="24.4" cy="52" r="3"/><circle cx="14" cy="46.4" r="3"/><circle cx="12" cy="36" r="3"/><circle cx="13" cy="24" r="3"/><circle cx="20.7" cy="15.1" r="3"/><circle cx="32" cy="32" r="7"/></g><circle cx="32" cy="32" r="3" fill="#07070a"/><circle cx="50" cy="13" r="4.5" fill="#ff3b2f"/></svg><span>AGENTE<i>/</i>OS</span></a>
+      <p class="fine">Distribuição Linux para agentes de IA. v0.3, em testes. Projeto de Renan Barbono.</p>
+    </div>
+    <div class="foot__links">
+      <a href="#o-que-e">Projeto</a><a href="#recursos">Recursos</a><a href="#status">Status</a><a href="#download">Download</a><a href="#apoiar">Apoiar</a>
+      <a data-repo href="https://github.com/renan-dias/agente-os" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/progidyoo" target="_blank" rel="noopener">X</a>
+    </div>
+  </div>
+  <div class="wrap foot__credits">
+    <p>Construído sobre Debian, XFCE, Calamares, llama.cpp, Qwen, OpenClaw e Pixel Agents (MIT). Fontes Doto e Geist sob licença OFL. Visual inspirado no Nothing OS; projeto independente, sem afiliação. As capturas são da VM de teste da v0.3.</p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Captura ampliada"><button class="lb__x" aria-label="Fechar">×</button><img alt=""><p></p></dialog>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

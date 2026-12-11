@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Aprendizado
+Comment=O que o sistema aprendeu com o seu uso
+Exec=agenteos-central #/aprendizado
+Icon=agenteos-aprendizado
+Terminal=false
+Categories=Utility;
+StartupWMClass=AgenteOS-Central

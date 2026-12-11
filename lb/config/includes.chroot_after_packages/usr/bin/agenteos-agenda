@@ -1,0 +1,12 @@
+#!/bin/sh
+# agenteos-agenda listar | adicionar "Título" AAAA-MM-DDTHH:MM [local]
+python3 - "$@" <<'PY'
+import sys, json, urllib.request
+def api(p, d=None):
+    r = urllib.request.Request("http://127.0.0.1:7700" + p, json.dumps(d).encode() if d is not None else None, {"Content-Type": "application/json", "X-AgenteOS": "1"})
+    return json.loads(urllib.request.urlopen(r, timeout=20).read())
+a = sys.argv[1:] or ["listar"]
+if a[0] == "adicionar": api("/api/agenda", {"titulo": a[1], "inicio": a[2], "local": a[3] if len(a) > 3 else "", "lembrete": 10}); print("ok")
+else:
+    for e in api("/api/agenda"): print(e["inicio"].replace("T", " "), "·", e["titulo"], ("· " + e["local"]) if e.get("local") else "")
+PY

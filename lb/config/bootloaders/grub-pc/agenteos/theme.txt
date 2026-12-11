@@ -1,0 +1,24 @@
+# Tema GRUB AGENTE/OS - monocromático, matriz de pontos
+desktop-image: "background.png"
+desktop-image-scale-method: "crop"
+desktop-color: "#000000"
+title-text: ""
+terminal-font: "Geist Mono Regular 16"
+
++ label { left = 7% top = 18% width = 50% height = 80 text = "AGENTE/OS" font = "Doto Bold 64" color = "#F5F5F5" }
++ label { left = 7% top = 18%+86 width = 50% height = 24 text = "SISTEMA OPERACIONAL AGÊNTICO  //  DEBIAN 13" font = "Geist Mono Regular 16" color = "#808080" }
+
++ boot_menu {
+  left = 7% top = 38% width = 46% height = 44%
+  item_font = "Geist Mono Regular 22" selected_item_font = "Geist Mono Bold 22"
+  item_color = "#B2B2B2" selected_item_color = "#000000"
+  item_height = 44 item_padding = 0 item_spacing = 12
+  icon_width = 0 icon_height = 0 item_icon_space = 0
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ label { left = 7% top = 100%-70 width = 60% height = 20 font = "Geist Mono Regular 16" color = "#5A5A5A"
+  text = "↑ ↓ ESCOLHER    ENTER INICIAR    E EDITAR    C TERMINAL" }
++ label { id = "__timeout__" left = 7% top = 100%-100 width = 60% height = 20 font = "Geist Mono Regular 16" color = "#E8302A"
+  text = "● INICIANDO EM %d s" }

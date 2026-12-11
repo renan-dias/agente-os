@@ -1,0 +1,11 @@
+[Unit]
+Description=AGENTE/OS — gangorra de desempenho (reserva recursos para você, o resto para a IA)
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/lib/agenteos/gangorra.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

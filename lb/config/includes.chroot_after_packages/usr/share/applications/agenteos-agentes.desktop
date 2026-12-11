@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Agentes
+Comment=Dashboard dos agentes e eventos ao vivo
+Exec=agenteos-central #/agentes
+Icon=agenteos-agentes
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=AgenteOS-Central
